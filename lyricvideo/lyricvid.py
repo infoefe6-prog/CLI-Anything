@@ -134,17 +134,24 @@ class Background:
         rng = np.random.default_rng(seed)
         img += rng.normal(0, 1.6, img.shape[:2])[..., None]
         self.img = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
+        if th["dark"]:
+            br = img + glow * g * 0.55
+        else:
+            br = img * (1 - g * 0.3) + glow * g * 0.3
+        self.bright = Image.fromarray(np.clip(br, 0, 255).astype(np.uint8), "RGB")
         self.W, self.H = W, H
         self.th = th
         r = random.Random(seed)
         self.parts = [(r.random(), r.random(), r.uniform(0.6, 1.8), r.uniform(0.004, 0.018), r.random() * 6.28)
                       for _ in range(70)]
 
-    def frame(self, t):
+    def frame(self, t, pulse=0.0):
         P = self.PAD
         ox = int(P + math.sin(t * 0.35) * P * 0.6)
         oy = int(P + math.cos(t * 0.27) * P * 0.6)
         im = self.img.crop((ox, oy, ox + self.W, oy + self.H))
+        if pulse > 0.02:
+            im = Image.blend(im, self.bright.crop((ox, oy, ox + self.W, oy + self.H)), min(1.0, pulse))
         d = ImageDraw.Draw(im)
         dot = (255, 255, 255) if self.th["dark"] else (0, 0, 0)
         for x, y, r, sp, ph in self.parts:
@@ -158,9 +165,10 @@ class Background:
 
 # --------------------------------------------------------------------- text block
 class LyricText:
-    def __init__(self, text, label, th, W, H, start, end, words_timing=None):
+    def __init__(self, text, label, th, W, H, start, end, words_timing=None, reveal=None):
         self.th, self.W, self.H, self.start, self.end = th, W, H, start, end
-        tokens, hl = [], False
+        tokens, hl, ad = [], False, False
+        self.adlib = []
         for raw in text.split():
             s = raw
             open_ = s.startswith("*")
@@ -168,7 +176,12 @@ class LyricText:
             if open_:
                 hl = True
             clean = s.replace("*", "")
+            if clean.startswith("("):
+                ad = True
             tokens.append((clean, hl))
+            self.adlib.append(ad)
+            if clean.rstrip(",.!?").endswith(")"):
+                ad = False
             if close:
                 hl = False
         self.tokens = tokens
@@ -191,6 +204,8 @@ class LyricText:
             for (w, h) in line:
                 f = font(F_HEAD_IT if h else F_HEAD, fs)
                 col = th["accent"] if h else th["text"]
+                if self.adlib[len(self.items)]:
+                    col = mix(th["bg"], col, 0.5)
                 wl = f.getlength(w)
                 im = Image.new("RGBA", (int(wl) + 2 * pad, int(fs * 1.35) + 2 * pad), (0, 0, 0, 0))
                 ImageDraw.Draw(im).text((pad, pad + asc), w, font=f, fill=col + (255,), anchor="ls")
@@ -200,11 +215,13 @@ class LyricText:
                 x += wl + f.getlength(" ")
         n = len(self.items)
         D = end - start
-        window = min(D * 0.72, max(0.5, n * 0.3))
+        window = D * reveal if reveal else min(D * 0.72, max(0.5, n * 0.3))
+        wts = [max(1, len(re.findall(r"[aeiouyäöü]+", it_w.lower()))) for it_w in (t_[0] for t_ in tokens)]
+        cum = np.cumsum([0] + wts[:-1]) / max(1, sum(wts))
         if words_timing and len(words_timing) == n:
             self.times = [float(v) for v in words_timing]
         else:
-            self.times = [start + 0.04 + i * window / max(n, 1) for i in range(n)]
+            self.times = [start + 0.02 + float(cum[i]) * window for i in range(n)]
         self.label = label
         self.label_pos = (x0, top - fs * 0.62)
         hls = [i for i, it in enumerate(self.items) if it["hl"]]
@@ -267,7 +284,7 @@ class LyricText:
 
 # --------------------------------------------------------------------------- cards
 CARD_H = dict(wallet=0.165, stock=0.20, location=0.25, route=0.23, search=0.23,
-              toggles=0.165, delivery=0.175, message=0.23, compare=0.125)
+              toggles=0.165, info=0.155, delivery=0.175, message=0.23, compare=0.125)
 
 
 class Card:
@@ -564,6 +581,26 @@ class Card:
                      mix(self.th["card"], self.th["card_fg"] if inc else self.th["on_accent"], a), "lm")
             y += bh + 8 * u
 
+    def c_info(self, im, d, u, lt, D, c):
+        P = self.P(u)
+        W2, H2 = im.size
+        self.header(d, u, c.get("title", "Info"), c.get("status"), self.th["accent"])
+        a = ease_out((lt - 0.15) / 0.35)
+        self.txt(d, (P, P + 28 * u + (1 - a) * 6 * u), c.get("big", ""), 28 * u, F_HEAD,
+                 mix(self.th["card"], self.th["card_fg"], a))
+        rows = c.get("rows", [])
+        step = max(0.2, min(0.45, (D * 0.6) / max(1, len(rows))))
+        for i, (k, v) in enumerate(rows[:3]):
+            b = ease_out((lt - 0.4 - i * step) / 0.3)
+            if b <= 0:
+                continue
+            y = P + 72 * u + i * 24 * u
+            d.line((P, y - 5 * u, W2 - P, y - 5 * u), fill=mix(self.th["card"], self.th["card_fg"], 0.08), width=max(1, int(u)))
+            self.txt(d, (P, y), k, 11.5 * u, F_SEMI, mix(self.th["card"], self.th["muted"], b))
+            last = i == len(rows[:3]) - 1
+            self.txt(d, (W2 - P, y), v, 12 * u, F_BOLD,
+                     mix(self.th["card"], self.th["accent"] if last else self.th["card_fg"], b), "ra")
+
     def c_compare(self, im, d, u, lt, D, c):
         P = self.P(u)
         W2, H2 = im.size
@@ -668,6 +705,19 @@ class Video:
             self.segments.append(Segment(last, last + od, self.outro_renderer()))
         self.duration = self.segments[-1].end
 
+    def pulse(self, t):
+        bpm = self.cfg.get("bpm")
+        if not bpm or not self.cfg.get("beat_pulse", True):
+            return 0.0
+        P = 60.0 / float(bpm)
+        x = t - float(self.cfg.get("beat_offset", 0.0))
+        if x < 0:
+            return 0.0
+        n = int(x // P)
+        dt = x - n * P
+        amp = 0.9 if n % 4 == 0 else 0.45
+        return amp * math.exp(-dt * 7.0)
+
     def bg(self, name):
         if name not in self.bgs:
             self.bgs[name] = Background(theme(name), self.W, self.H, seed=len(self.bgs) + 3)
@@ -683,13 +733,14 @@ class Video:
 
     def scene_renderer(self, s, i):
         th = theme(s.get("theme") or THEME_CYCLE[i % len(THEME_CYCLE)])
-        text = LyricText(s["text"], s.get("label", ""), th, self.W, self.H, s["start"], s["end"], s.get("word_times"))
+        text = LyricText(s["text"], s.get("label", ""), th, self.W, self.H, s["start"], s["end"], s.get("word_times"),
+                         s.get("reveal", self.cfg.get("reveal")))
         spec = s.get("card") or auto_card(s["text"], i)
         card = Card(spec, th, self.W, self.H, s["start"], s["end"], seed=i + 11) if spec.get("type") != "none" else None
         bg = self.bg(th["name"])
 
         def render(t):
-            fr = bg.frame(t).convert("RGBA")
+            fr = bg.frame(t, self.pulse(t)).convert("RGBA")
             text.draw(fr, t)
             if card:
                 card.draw(fr, t)
@@ -698,7 +749,7 @@ class Video:
         return render
 
     def _title_card(self, th, t, t0, small, big, sub):
-        fr = self.bg(th["name"]).frame(t).convert("RGBA")
+        fr = self.bg(th["name"]).frame(t, self.pulse(t)).convert("RGBA")
         d = ImageDraw.Draw(fr)
         cx, cy = self.W / 2, self.H / 2
         a1, a2, a3 = (ease_out((t - t0 - k) / 0.5) for k in (0.0, 0.15, 0.35))

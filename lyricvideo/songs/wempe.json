@@ -1,0 +1,308 @@
+{
+  "title": "Wempe",
+  "artist": "Aymen & CAPO",
+  "intro_label": "Lyrics",
+  "intro_theme": "nacht-gold",
+  "handle": "",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "bpm": 126.05,
+  "beat_offset": 0.01,
+  "reveal": 0.82,
+  "outro_duration": 0,
+  "audio": null,
+  "scenes": [
+    {
+      "start": 6.7,
+      "end": 10.6,
+      "label": "Karten · Route",
+      "text": "Ich seh kein Ende, muss noch zu *Wempe*",
+      "theme": "nacht-gold",
+      "card": {
+        "type": "route",
+        "title": "Route",
+        "from": "Zuhause",
+        "to": "Wempe",
+        "eta": "Unterwegs",
+        "status": "Angekommen"
+      }
+    },
+    {
+      "start": 10.6,
+      "end": 14.33,
+      "label": "Garage · Fahrzeug",
+      "text": "*Albino* GTS in weiß, den ich hier lenke",
+      "theme": "hell-grau",
+      "card": {
+        "type": "info",
+        "title": "Fahrzeug",
+        "status": "Fahrbereit",
+        "big": "GTS",
+        "rows": [
+          [
+            "Farbe",
+            "Albino Weiß"
+          ],
+          [
+            "Fahrer",
+            "Ich"
+          ]
+        ]
+      }
+    },
+    {
+      "start": 14.33,
+      "end": 18.2,
+      "label": "Suche",
+      "text": "Ich seh kein *Ende*, muss noch zu Wempe",
+      "theme": "nacht-gold",
+      "card": {
+        "type": "search",
+        "query": "Wempe Juwelier",
+        "results": [
+          "Wempe – Uhren & Schmuck",
+          "Rolex Day-Date",
+          "Termin vereinbaren"
+        ],
+        "count": 1850000
+      }
+    },
+    {
+      "start": 18.2,
+      "end": 23.13,
+      "label": "Karten · Standort",
+      "text": "Albino GTS in *weiß*, den ich hier lenke",
+      "theme": "hell-blau",
+      "card": {
+        "type": "location",
+        "title": "Standort",
+        "place": "Albino GTS",
+        "status": "Live",
+        "note": "in Fahrt"
+      },
+      "reveal": 0.62
+    },
+    {
+      "start": 23.13,
+      "end": 25.16,
+      "label": "Uhren · Sammlung",
+      "text": "Day-Date *Vollgold* President (President)",
+      "theme": "nacht-gold",
+      "card": {
+        "type": "info",
+        "title": "Uhr",
+        "status": "Echt",
+        "big": "Day-Date",
+        "rows": [
+          [
+            "Material",
+            "Vollgold"
+          ],
+          [
+            "Armband",
+            "President"
+          ]
+        ]
+      }
+    },
+    {
+      "start": 25.16,
+      "end": 26.9,
+      "label": "Garage · Fahrzeug",
+      "text": "RR Bounce im *Cullinan* (mh)",
+      "theme": "nacht-lila",
+      "card": {
+        "type": "route",
+        "title": "Cullinan",
+        "from": "Hotel",
+        "to": "Boutique",
+        "eta": "Bounce",
+        "status": "Angekommen"
+      }
+    },
+    {
+      "start": 26.9,
+      "end": 28.63,
+      "label": "Bestellungen · Lieferung",
+      "text": "Designer-Boutique aus *Italien* (mh)",
+      "theme": "hell-rosa",
+      "card": {
+        "type": "delivery",
+        "item": "1x Designer-Teil",
+        "sub": "aus Italien",
+        "status_from": "Unterwegs",
+        "status_to": "Zugestellt",
+        "eta": "Heute"
+      }
+    },
+    {
+      "start": 28.63,
+      "end": 30.63,
+      "label": "Statistik · Blicke",
+      "text": "Alle gucken, als wäre ich ein *Alien*",
+      "theme": "nacht-gruen",
+      "card": {
+        "type": "stock",
+        "name": "BLICKE",
+        "from": 120,
+        "to": 98500,
+        "currency": ""
+      }
+    },
+    {
+      "start": 30.63,
+      "end": 34.46,
+      "label": "Früher · Status",
+      "text": "Das war nicht immer so, von draußen *schlafen* und viel Ärger",
+      "theme": "nacht-blau",
+      "card": {
+        "type": "compare",
+        "title": "Damals",
+        "rows": [
+          [
+            "Draußen schlafen",
+            88
+          ],
+          [
+            "Viel Ärger",
+            97
+          ]
+        ]
+      }
+    },
+    {
+      "start": 34.46,
+      "end": 38.1,
+      "label": "Hotel · Buchung",
+      "text": "Die Nächte werden immer *einsamer* im Steigenberger",
+      "theme": "nacht-lila",
+      "card": {
+        "type": "info",
+        "title": "Hotel",
+        "status": "Eingecheckt",
+        "big": "Steigenberger",
+        "rows": [
+          [
+            "Zimmer",
+            "Suite"
+          ],
+          [
+            "Gäste",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "start": 38.1,
+      "end": 41.43,
+      "label": "Wallet · Ausgaben",
+      "text": "VVS, Rolis, die *Diamonds* sind echt, geb ein'n Zehner bei Louis V aus",
+      "theme": "nacht-gold",
+      "card": {
+        "type": "wallet",
+        "title": "Louis V · Rechnung",
+        "from": 0,
+        "to": 10000,
+        "left": "VVS · Rolis",
+        "note": "Bezahlt"
+      }
+    },
+    {
+      "start": 41.43,
+      "end": 45.0,
+      "label": "Anrufe · Sony",
+      "text": "Habe Meetings mit *Sony*, geht es nicht um Mios, dann lege ich einfach so auf",
+      "theme": "hell-grau",
+      "card": {
+        "type": "message",
+        "from": "Sony Music",
+        "messages": [
+          [
+            "in",
+            "Meeting morgen?"
+          ],
+          [
+            "out",
+            "Geht's um Mios?"
+          ],
+          [
+            "in",
+            "Nicht ganz…"
+          ],
+          [
+            "out",
+            "Aufgelegt."
+          ]
+        ]
+      }
+    },
+    {
+      "start": 45.0,
+      "end": 48.96,
+      "label": "Bestellungen · Lieferung",
+      "text": "In meinem Kingsize-Bett sind *Sushireste,* Babe like ching, chang, chong",
+      "theme": "hell-rosa",
+      "card": {
+        "type": "delivery",
+        "item": "1x Sushi-Platte",
+        "sub": "ans Kingsize-Bett",
+        "status_from": "Unterwegs",
+        "status_to": "Geliefert",
+        "eta": "Jetzt"
+      }
+    },
+    {
+      "start": 48.96,
+      "end": 52.63,
+      "label": "Statistik · Aufrufe",
+      "text": "Geh und press mir ein'n Orangensaft, *viral* like Kim Jong-un, oh",
+      "theme": "nacht-rot",
+      "card": {
+        "type": "stock",
+        "name": "VIRAL",
+        "from": 1000,
+        "to": 9800000,
+        "currency": ""
+      }
+    },
+    {
+      "start": 52.63,
+      "end": 56.23,
+      "label": "Karten · Standort",
+      "text": "Ich seh kein Ende, muss noch zu *Wempe*",
+      "theme": "nacht-gold",
+      "card": {
+        "type": "location",
+        "title": "Standort",
+        "place": "Wempe",
+        "status": "Live",
+        "note": "Ziel erreicht"
+      }
+    },
+    {
+      "start": 56.23,
+      "end": 60.0,
+      "label": "Garage · Fahrzeug",
+      "text": "*Albino* GTS in weiß, den ich hier lenke",
+      "theme": "hell-grau",
+      "card": {
+        "type": "info",
+        "title": "Fahrzeug",
+        "status": "Fahrbereit",
+        "big": "GTS",
+        "rows": [
+          [
+            "Farbe",
+            "Albino Weiß"
+          ],
+          [
+            "Fahrer",
+            "Ich"
+          ]
+        ]
+      }
+    }
+  ]
+}
