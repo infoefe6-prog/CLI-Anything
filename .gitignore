@@ -18,6 +18,7 @@
 !/SECURITY.md
 !/FIX_NOTES.md
 !/assets/
+!/lyricvideo/
 !/.pi-extension/
 /.pi-extension/cli-anything/node_modules
 !/.claude-plugin/

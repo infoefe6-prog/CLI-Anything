@@ -1,0 +1,190 @@
+{
+  "title": "Standort",
+  "artist": "Capo feat. Tommy",
+  "intro_label": "Demo-Vorlage · Platzhalter-Lyrics",
+  "outro_label": "Demo-Vorlage · Platzhalter-Lyrics",
+  "handle": "@deinkanal",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "bpm": 92,
+  "demo_beat": true,
+  "audio": null,
+  "audio_offset": 0,
+  "scenes": [
+    {
+      "start": 2.609,
+      "end": 5.217,
+      "label": "Karten · Standort",
+      "text": "Schick mir dein'n *Standort*, ich bin gleich da",
+      "theme": "nacht-blau",
+      "card": {
+        "type": "location",
+        "place": "Frankfurt",
+        "status": "Live",
+        "note": "geteilt mit Tommy"
+      }
+    },
+    {
+      "start": 5.217,
+      "end": 7.826,
+      "label": "Karten · Route",
+      "text": "Tommy auf der Route, *Vollgas* durch die Stadt",
+      "theme": "hell-grau",
+      "card": {
+        "type": "route",
+        "from": "Block",
+        "to": "Innenstadt",
+        "eta": "3 Min.",
+        "status": "Angekommen"
+      }
+    },
+    {
+      "start": 7.826,
+      "end": 10.435,
+      "label": "Wallet · Guthaben",
+      "text": "Kontostand *wächst*, so wie der Hunger",
+      "theme": "nacht-gold",
+      "card": {
+        "type": "wallet",
+        "title": "Kontostand",
+        "from": 4300,
+        "to": 87000,
+        "note": "Stark"
+      }
+    },
+    {
+      "start": 10.435,
+      "end": 13.043,
+      "label": "Nachrichten · Chat",
+      "text": "Alle fragen: *Wo bist du?* – ich bin oben",
+      "theme": "nacht-lila",
+      "card": {
+        "type": "message",
+        "from": "Tommy",
+        "messages": [
+          [
+            "in",
+            "Wo bist du?"
+          ],
+          [
+            "out",
+            "Ganz oben"
+          ],
+          [
+            "in",
+            "Schick Standort"
+          ]
+        ]
+      }
+    },
+    {
+      "start": 13.043,
+      "end": 15.652,
+      "label": "Aktien · Kurs",
+      "text": "Die Kurve geht nur *hoch*, kein Weg zurück",
+      "theme": "nacht-gruen",
+      "card": {
+        "type": "stock",
+        "name": "PARA",
+        "from": 1245,
+        "to": 41348
+      }
+    },
+    {
+      "start": 15.652,
+      "end": 18.261,
+      "label": "Bestellungen · Lieferung",
+      "text": "Paket für die Mama, *heute* noch geliefert",
+      "theme": "hell-rosa",
+      "card": {
+        "type": "delivery",
+        "item": "1x Überraschung",
+        "sub": "Für Mama",
+        "status_from": "Unterwegs",
+        "status_to": "Zugestellt",
+        "eta": "Heute"
+      }
+    },
+    {
+      "start": 18.261,
+      "end": 20.87,
+      "label": "Suche",
+      "text": "Sie googeln meinen *Namen*, doch finden nur Gerüchte",
+      "theme": "nacht-gold",
+      "card": {
+        "type": "search",
+        "query": "Wo wohnt er?",
+        "results": [
+          "Gerüchte – 5 Seiten",
+          "Standort unbekannt",
+          "Keine Ergebnisse"
+        ],
+        "count": 1200000
+      }
+    },
+    {
+      "start": 20.87,
+      "end": 23.478,
+      "label": "Einstellungen · Fokus",
+      "text": "Handy auf *lautlos*, Fokus nur auf Para",
+      "theme": "hell-grau",
+      "card": {
+        "type": "toggles",
+        "title": "Fokus: Para",
+        "items": [
+          [
+            "Mitteilungen",
+            false
+          ],
+          [
+            "Anrufe",
+            false
+          ],
+          [
+            "Studio",
+            true
+          ],
+          [
+            "Para",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "start": 23.478,
+      "end": 26.087,
+      "label": "Status · Vergleich",
+      "text": "Gleicher Ort, doch das *Level* ist neu",
+      "theme": "nacht-rot",
+      "card": {
+        "type": "compare",
+        "title": "Level",
+        "rows": [
+          [
+            "Früher",
+            18
+          ],
+          [
+            "Heute",
+            97
+          ]
+        ]
+      }
+    },
+    {
+      "start": 26.087,
+      "end": 28.696,
+      "label": "Karten · Standort",
+      "text": "Gleicher *Standort*, nur wir sind nicht mehr gleich",
+      "theme": "nacht-blau",
+      "card": {
+        "type": "location",
+        "place": "Ganz oben",
+        "status": "Live",
+        "note": "Standort geteilt"
+      }
+    }
+  ]
+}
