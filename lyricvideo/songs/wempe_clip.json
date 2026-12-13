@@ -1,0 +1,177 @@
+{
+  "title": "Wempe",
+  "artist": "Aymen & CAPO",
+  "width": 1280,
+  "height": 960,
+  "fps": 30,
+  "bpm": 126.05,
+  "beat_offset": 0.01,
+  "clip_start": 6.616,
+  "duration": 30,
+  "reveal": 0.88,
+  "audio": "/root/.claude/uploads/d7f9991f-9583-5b17-9bc1-06cfe6e8b794/99d9386c-ScreenRecording_12-13-2026_02-54-55_1.mp4",
+  "audio_start": 4.183,
+  "lines": [
+    {
+      "start": 6.7,
+      "end": 10.6,
+      "text": "ICH SEH|KEIN *ENDE*|MUSS NOCH|ZU *WEMPE*",
+      "visual": {
+        "type": "road",
+        "sign": "WEMPE"
+      },
+      "chip": [
+        "Route",
+        "→ Wempe"
+      ]
+    },
+    {
+      "start": 10.6,
+      "end": 14.33,
+      "text": "*ALBINO GTS*|IN *WEISS*|DEN ICH|HIER LENKE",
+      "visual": {
+        "type": "car",
+        "badge": "GTS"
+      },
+      "chip": [
+        "Fahrzeug",
+        "Albino GTS · Weiß"
+      ]
+    },
+    {
+      "start": 14.33,
+      "end": 18.2,
+      "text": "ICH SEH|KEIN ENDE|MUSS NOCH|ZU *WEMPE*",
+      "visual": {
+        "type": "store",
+        "name": "WEMPE"
+      },
+      "chip": [
+        "Ziel",
+        "Wempe Juwelier"
+      ]
+    },
+    {
+      "start": 18.2,
+      "end": 23.13,
+      "text": "*ALBINO*|GTS IN WEISS|DEN ICH|HIER *LENKE*",
+      "visual": {
+        "type": "speedo",
+        "speed": 296,
+        "badge": "GTS"
+      },
+      "chip": [
+        "Tempo",
+        "Vollgas"
+      ],
+      "reveal": 0.7
+    },
+    {
+      "start": 23.13,
+      "end": 25.16,
+      "text": "DAY-DATE|*VOLLGOLD*|*PRESIDENT*|(PRESIDENT)",
+      "visual": {
+        "type": "watch",
+        "day": "SONNTAG",
+        "date": "13"
+      },
+      "chip": [
+        "Uhr",
+        "Day-Date · Vollgold"
+      ],
+      "accent": [
+        255,
+        200,
+        60
+      ]
+    },
+    {
+      "start": 25.16,
+      "end": 26.9,
+      "text": "RR BOUNCE|IM *CULLINAN*",
+      "visual": {
+        "type": "suv",
+        "badge": "RR"
+      },
+      "chip": [
+        "Fahrwerk",
+        "Bounce"
+      ],
+      "accent": [
+        190,
+        130,
+        255
+      ]
+    },
+    {
+      "start": 26.9,
+      "end": 28.63,
+      "text": "DESIGNER-|BOUTIQUE|AUS *ITALIEN*",
+      "visual": {
+        "type": "boutique",
+        "name": "MILANO"
+      },
+      "chip": [
+        "Herkunft",
+        "Italia"
+      ],
+      "accent": [
+        60,
+        220,
+        110
+      ]
+    },
+    {
+      "start": 28.63,
+      "end": 30.63,
+      "text": "ALLE GUCKEN|ALS WÄRE ICH|EIN *ALIEN*",
+      "visual": {
+        "type": "alien"
+      },
+      "chip": [
+        "Blicke",
+        "Alle"
+      ],
+      "accent": [
+        120,
+        240,
+        120
+      ]
+    },
+    {
+      "start": 30.63,
+      "end": 34.46,
+      "text": "DAS WAR|NICHT IMMER SO|VON DRAUSSEN|*SCHLAFEN*|UND VIEL *ÄRGER*",
+      "visual": {
+        "type": "bench"
+      },
+      "chip": [
+        "Früher",
+        "Draußen"
+      ],
+      "accent": [
+        255,
+        70,
+        60
+      ]
+    },
+    {
+      "start": 34.46,
+      "end": 38.1,
+      "text": "DIE NÄCHTE|WERDEN IMMER|*EINSAMER*|IM STEIGENBERGER",
+      "visual": {
+        "type": "hotel",
+        "name": "STEIGENBERGER"
+      },
+      "chip": [
+        "Hotel",
+        "Zimmer für 1"
+      ],
+      "accent": [
+        150,
+        170,
+        255
+      ]
+    }
+  ]
+}
