@@ -1,0 +1,236 @@
+{
+ "name": "Timo",
+ "episode": 2,
+ "type": "Besserwisser",
+ "next": "Sparfuchs",
+ "wheel": [
+  "Schnorrer",
+  "Besserwisser",
+  "Sparfuchs",
+  "Influencer",
+  "Angeber",
+  "Gamer",
+  "Mamakind",
+  "Drängler"
+ ],
+ "hero": {
+  "top": [
+   255,
+   196,
+   60
+  ],
+  "hair": "timo",
+  "hair_color": [
+   120,
+   72,
+   40
+  ],
+  "freckles": true
+ },
+ "voice_speed": 0.88,
+ "scenes": [
+  {
+   "bg": "kitchen",
+   "time": "07:00",
+   "say": [
+    "Morgens erklärt er dir, wie man Wasser kocht.",
+    "Du machst das nämlich falsch."
+   ],
+   "card": {
+    "icon": "thermo",
+    "big": "100 °C",
+    "small": "LAUT TIMO"
+   },
+   "stamp": {
+    "text": "FALSCH!",
+    "at": "falsch"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "point",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      240,
+      130,
+      170
+     ],
+     "hair": "long",
+     "hair_color": [
+      90,
+      50,
+      30
+     ],
+     "phase": 2.1,
+     "face": "annoyed",
+     "pose": "hold",
+     "item": "cup",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "office",
+   "time": "09:00",
+   "say": [
+    "Im Meeting korrigiert er den Chef.",
+    "Eigentlich, sagt er."
+   ],
+   "card": {
+    "icon": "chart",
+    "big": "CHEF",
+    "small": "KORRIGIERT"
+   },
+   "stamp": {
+    "text": "EIGENTLICH …",
+    "at": "Eigentlich"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "raise",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      110,
+      110,
+      125
+     ],
+     "hair": "bald",
+     "glasses": true,
+     "tie": true,
+     "hoodie": false,
+     "phase": 0.4,
+     "pants": [
+      60,
+      60,
+      70
+     ],
+     "face": "shocked",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "time": "13:00",
+   "say": [
+    "Er kennt immer eine Abkürzung.",
+    "Ihr kommt vierzig Minuten zu spät."
+   ],
+   "card": {
+    "icon": "clock",
+    "big": "+40",
+    "small": "MINUTEN ZU SPÄT"
+   },
+   "stamp": {
+    "text": "ABKÜRZUNG",
+    "at": "Ihr"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "phone",
+    "item": "map",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      110,
+      200,
+      120
+     ],
+     "hair": "curly",
+     "hair_color": [
+      40,
+      30,
+      30
+     ],
+     "skin": [
+      150,
+      100,
+      70
+     ],
+     "phase": 1.3,
+     "face": "angry",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "park",
+   "time": "17:00",
+   "say": [
+    "Beim Fußball weiß er alles besser.",
+    "Gespielt hat er noch nie."
+   ],
+   "card": {
+    "icon": "ball",
+    "big": "0",
+    "small": "SPIELE"
+   },
+   "stamp": {
+    "text": "NOCH NIE",
+    "at": "Gespielt"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "cross",
+    "x": 540
+   }
+  },
+  {
+   "bg": "room_night",
+   "time": "21:00",
+   "say": [
+    "Beim Quiz gewinnt er immer.",
+    "Weil er heimlich googelt."
+   ],
+   "card": {
+    "icon": "search",
+    "big": "?",
+    "small": "HEIMLICH GESUCHT"
+   },
+   "stamp": {
+    "text": "ERWISCHT",
+    "at": "heimlich"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "phone",
+    "item": "phone",
+    "x": 770,
+    "then": {
+     "at": "heimlich",
+     "face": "shocked"
+    }
+   },
+   "others": [
+    {
+     "top": [
+      90,
+      150,
+      230
+     ],
+     "hair": "short",
+     "hair_color": [
+      230,
+      190,
+      90
+     ],
+     "glasses": true,
+     "phase": 0.7,
+     "face": "neutral",
+     "x": 310,
+     "then": {
+      "at": "heimlich",
+      "face": "angry"
+     }
+    }
+   ]
+  }
+ ]
+}

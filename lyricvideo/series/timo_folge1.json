@@ -1,0 +1,211 @@
+{
+ "name": "Timo",
+ "episode": 1,
+ "type": "Schnorrer",
+ "next": "Besserwisser",
+ "wheel": [
+  "Schnorrer",
+  "Besserwisser",
+  "Sparfuchs",
+  "Influencer",
+  "Angeber",
+  "Gamer",
+  "Mamakind",
+  "Drängler"
+ ],
+ "hero": {
+  "top": [
+   255,
+   196,
+   60
+  ],
+  "hair": "timo",
+  "hair_color": [
+   120,
+   72,
+   40
+  ],
+  "freckles": true
+ },
+ "voice_speed": 0.88,
+ "scenes": [
+  {
+   "bg": "room",
+   "time": "08:00",
+   "say": [
+    "Morgens leiht er sich dein Ladekabel.",
+    "Wiedersehen wirst du es nie."
+   ],
+   "card": {
+    "icon": "battery",
+    "big": "1%",
+    "small": "AKKU"
+   },
+   "stamp": {
+    "text": "AUSGELIEHEN",
+    "at": "Wiedersehen"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "hold",
+    "item": "cable",
+    "x": 540
+   }
+  },
+  {
+   "bg": "kitchen",
+   "time": "12:00",
+   "say": [
+    "In der Pause isst er deine Pommes.",
+    "Nur eine, sagt er."
+   ],
+   "card": {
+    "icon": "fries",
+    "big": "0",
+    "small": "POMMES ÜBRIG"
+   },
+   "stamp": {
+    "text": "NUR EINE",
+    "at": "Nur"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "eat",
+    "item": "fries",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      110,
+      200,
+      120
+     ],
+     "hair": "curly",
+     "hair_color": [
+      40,
+      30,
+      30
+     ],
+     "skin": [
+      150,
+      100,
+      70
+     ],
+     "phase": 1.3,
+     "face": "shocked",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "time": "15:00",
+   "say": [
+    "Beim Bäcker hat er plötzlich kein Geld dabei.",
+    "Kannst du kurz auslegen?"
+   ],
+   "card": {
+    "icon": "wallet",
+    "big": "0,00 €",
+    "small": "KONTOSTAND"
+   },
+   "stamp": {
+    "text": "KURZ AUSLEGEN?",
+    "at": "Kannst"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "shrug",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      90,
+      150,
+      230
+     ],
+     "hair": "short",
+     "hair_color": [
+      230,
+      190,
+      90
+     ],
+     "glasses": true,
+     "phase": 0.7,
+     "face": "annoyed",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "restaurant",
+   "time": "20:00",
+   "say": [
+    "Kommt die Rechnung, ist er auf Toilette.",
+    "Seit zwanzig Minuten."
+   ],
+   "card": {
+    "icon": "wc",
+    "big": "BESETZT",
+    "small": "SEIT 20 MIN"
+   },
+   "stamp": {
+    "text": "WO IST TIMO?",
+    "at": "Seit"
+   },
+   "hero": {
+    "show": false
+   },
+   "others": [
+    {
+     "top": [
+      90,
+      150,
+      230
+     ],
+     "hair": "short",
+     "hair_color": [
+      230,
+      190,
+      90
+     ],
+     "glasses": true,
+     "phase": 0.7,
+     "face": "annoyed",
+     "pose": "hold",
+     "item": "bill",
+     "x": 540,
+     "then": {
+      "at": "Seit",
+      "face": "angry"
+     }
+    }
+   ]
+  },
+  {
+   "bg": "room_night",
+   "time": "23:00",
+   "say": [
+    "Und nachts schaut er Serien.",
+    "Auf deinem Account."
+   ],
+   "card": {
+    "icon": "tv",
+    "big": "WER SCHAUT?",
+    "small": "PROFIL: TIMO"
+   },
+   "stamp": {
+    "text": "DEIN ABO",
+    "at": "deinem"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "phone",
+    "item": "phone",
+    "x": 540
+   }
+  }
+ ]
+}

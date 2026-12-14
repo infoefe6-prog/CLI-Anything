@@ -1,0 +1,172 @@
+{
+ "name": "Timo",
+ "episode": 3,
+ "type": "Sparfuchs",
+ "next": "Influencer",
+ "wheel": [
+  "Schnorrer",
+  "Besserwisser",
+  "Sparfuchs",
+  "Influencer",
+  "Angeber",
+  "Gamer",
+  "Mamakind",
+  "Drängler"
+ ],
+ "hero": {
+  "top": [
+   255,
+   196,
+   60
+  ],
+  "hair": "timo",
+  "hair_color": [
+   120,
+   72,
+   40
+  ],
+  "freckles": true
+ },
+ "voice_speed": 0.88,
+ "scenes": [
+  {
+   "bg": "kitchen",
+   "time": "06:00",
+   "say": [
+    "Seinen Teebeutel benutzt er dreimal.",
+    "Mindestens."
+   ],
+   "card": {
+    "icon": "tea",
+    "big": "3×",
+    "small": "BENUTZT"
+   },
+   "stamp": {
+    "text": "MINDESTENS",
+    "at": "Mindestens"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "hold",
+    "item": "tea",
+    "x": 540
+   }
+  },
+  {
+   "bg": "street",
+   "time": "08:00",
+   "say": [
+    "Zur Arbeit läuft er eine Stunde.",
+    "Die Bahn ist ihm zu teuer."
+   ],
+   "card": {
+    "icon": "steps",
+    "big": "12.480",
+    "small": "SCHRITTE"
+   },
+   "stamp": {
+    "text": "ZU TEUER",
+    "at": "Bahn"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "down",
+    "x": 540
+   }
+  },
+  {
+   "bg": "market",
+   "time": "12:00",
+   "say": [
+    "Im Supermarkt kauft er nur Reduziertes.",
+    "Egal was."
+   ],
+   "card": {
+    "icon": "tag",
+    "big": "-30%",
+    "small": "REDUZIERT"
+   },
+   "stamp": {
+    "text": "EGAL WAS",
+    "at": "Egal"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "raise",
+    "item": "tag",
+    "x": 540
+   }
+  },
+  {
+   "bg": "restaurant",
+   "time": "19:00",
+   "say": [
+    "Auf jeder Party packt er die Reste ein.",
+    "In mitgebrachte Dosen."
+   ],
+   "card": {
+    "icon": "box",
+    "big": "4",
+    "small": "DOSEN DABEI"
+   },
+   "stamp": {
+    "text": "ALLES EINGEPACKT",
+    "at": "mitgebrachte"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "hold",
+    "item": "tupper",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      150,
+      110,
+      90
+     ],
+     "hair": "bun",
+     "hair_color": [
+      200,
+      200,
+      205
+     ],
+     "glasses": true,
+     "hoodie": false,
+     "phase": 1.9,
+     "pants": [
+      110,
+      90,
+      80
+     ],
+     "face": "shocked",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "room_night",
+   "time": "22:00",
+   "say": [
+    "Licht macht er aus und leuchtet mit dem Handy.",
+    "Gespart: zwei Cent."
+   ],
+   "card": {
+    "icon": "bulb",
+    "big": "0,02 €",
+    "small": "GESPART"
+   },
+   "stamp": {
+    "text": "STROM GESPART",
+    "at": "Gespart"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "raise",
+    "item": "light",
+    "x": 540
+   }
+  }
+ ]
+}
