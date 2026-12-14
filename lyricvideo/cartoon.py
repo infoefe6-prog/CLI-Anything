@@ -321,6 +321,14 @@ def draw_person(spec, face, pose, item, t, s=1.0, look=0.0):
         r.circ(hx, hy - 205, 58, hair + (255,))
     elif style == "bald":
         r.arc(hx, hy, 176, 200, 340, mix(skin, (0, 0, 0), 0.15) + (255,), 6)
+    elif style == "beanie":
+        bc = tuple(spec.get("beanie", (40, 40, 46)))
+        r.d.chord(r.B(hx - 190, hy - 215, hx + 190, hy + 120), 180, 360, fill=bc + (255,))
+        r.rr(hx - 192, hy - 75, hx + 192, hy - 20, 22, mix(bc, (0, 0, 0), 0.25) + (255,))
+        for k in range(-4, 5):
+            r.line([(hx + k * 38, hy - 70), (hx + k * 38, hy - 26)], mix(bc, (255, 255, 255), 0.12) + (255,), 5)
+        if spec.get("beanie_dot"):
+            r.circ(hx + 110, hy - 48, 14, tuple(spec["beanie_dot"]) + (255,))
     elif style == "cap":
         r.d.chord(r.B(hx - 184, hy - 190, hx + 184, hy + 160), 180, 360, fill=hair + (255,))
         r.rr(hx - 60, hy - 140, hx + 210, hy - 100, 20, hair + (255,))
@@ -368,12 +376,19 @@ def draw_person(spec, face, pose, item, t, s=1.0, look=0.0):
     if spec.get("freckles"):
         for fx, fy in ((-100, 45), (-82, 60), (-112, 64), (100, 45), (82, 60), (112, 64)):
             r.circ(hx + fx, hy + fy, 4, (200, 130, 90, 255))
+    if spec.get("beard"):
+        bcol = tuple(spec.get("beard_color", (40, 30, 26)))
+        r.d.chord(r.B(hx - 172, hy - 150, hx + 172, hy + 182), 15, 165, fill=bcol + (255,))
+        r.poly([(hx - 172, hy + 20), (hx - 150, hy + 20), (hx - 120, hy + 110), (hx - 166, hy + 60)], bcol + (255,))
+        r.poly([(hx + 172, hy + 20), (hx + 150, hy + 20), (hx + 120, hy + 110), (hx + 166, hy + 60)], bcol + (255,))
+        r.ell(hx, hy + 72, 62, 18, bcol + (255,))
     my = hy + 100
     mouth = {"smug": "smirk", "happy": "smile", "shocked": "open", "annoyed": "flat", "angry": "frown", "neutral": "flat"}.get(face, "flat")
     if pose == "eat":
         mouth = "chew"
+    mc = (235, 150, 140) if spec.get("beard") else INK
     if mouth == "smirk":
-        r.arc(hx + 18, my - 26, 40, 30, 120, INK + (255,), 8)
+        r.arc(hx + 18, my - 26, 40, 30, 120, mc + (255,), 9)
     elif mouth == "smile":
         r.d.chord(r.B(hx - 46, my - 34, hx + 46, my + 36), 0, 180, fill=(120, 30, 40, 255))
         r.d.chord(r.B(hx - 30, my - 34, hx + 30, my + 6), 0, 180, fill=(255, 255, 255, 255))
@@ -381,12 +396,12 @@ def draw_person(spec, face, pose, item, t, s=1.0, look=0.0):
         r.ell(hx, my + 6, 26, 34, (120, 30, 40, 255))
         r.ell(hx, my + 24, 16, 10, (240, 110, 120, 255))
     elif mouth == "frown":
-        r.arc(hx, my + 30, 34, 210, 330, INK + (255,), 8)
+        r.arc(hx, my + 30, 34, 210, 330, mc + (255,), 9)
     elif mouth == "chew":
         k = abs(math.sin(t * 12))
         r.ell(hx, my, 20, 6 + 12 * k, (120, 30, 40, 255))
     else:
-        r.line([(hx - 26, my), (hx + 26, my)], INK + (255,), 8)
+        r.line([(hx - 26, my), (hx + 26, my)], mc + (255,), 9)
     if front:
         arm(112, hr)
         if item:

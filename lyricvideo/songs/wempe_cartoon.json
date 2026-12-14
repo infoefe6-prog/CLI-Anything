@@ -1,0 +1,300 @@
+{
+ "title": "Wempe",
+ "artist": "Aymen & CAPO",
+ "width": 1280,
+ "height": 960,
+ "fps": 30,
+ "bpm": 126.05,
+ "beat_offset": 0.01,
+ "clip_start": 6.616,
+ "duration": 30,
+ "reveal": 0.88,
+ "audio": "/root/.claude/uploads/d7f9991f-9583-5b17-9bc1-06cfe6e8b794/99d9386c-ScreenRecording_12-13-2026_02-54-55_1.mp4",
+ "audio_start": 4.183,
+ "lines": [
+  {
+   "start": 6.7,
+   "end": 10.6,
+   "text": "ICH SEH|KEIN *ENDE*|MUSS NOCH|ZU *WEMPE*",
+   "visual": {
+    "type": "road",
+    "sign": "WEMPE"
+   },
+   "bg": "gelb",
+   "cast": [
+    {
+     "who": "A",
+     "x": 540,
+     "face": "smug"
+    }
+   ]
+  },
+  {
+   "start": 10.6,
+   "end": 14.33,
+   "text": "*ALBINO GTS*|IN *WEISS*|DEN ICH|HIER LENKE",
+   "visual": {
+    "type": "car",
+    "badge": "GTS"
+   },
+   "bg": "blau",
+   "cast": [
+    {
+     "who": "A",
+     "x": 820,
+     "face": "smug",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "start": 14.33,
+   "end": 18.2,
+   "text": "ICH SEH|KEIN ENDE|MUSS NOCH|ZU *WEMPE*",
+   "visual": {
+    "type": "store",
+    "name": "WEMPE"
+   },
+   "bg": "rot",
+   "cast": [
+    {
+     "who": "A",
+     "x": 270,
+     "face": "smug",
+     "pose": "point"
+    },
+    {
+     "who": "B",
+     "x": 810,
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "start": 18.2,
+   "end": 23.13,
+   "text": "*ALBINO*|GTS IN WEISS|DEN ICH|HIER *LENKE*",
+   "visual": {
+    "type": "speedo",
+    "speed": 296,
+    "badge": "GTS"
+   },
+   "reveal": 0.7,
+   "bg": "grau",
+   "cast": [
+    {
+     "who": "A",
+     "x": 540,
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "start": 23.13,
+   "end": 25.16,
+   "text": "DAY-DATE|*VOLLGOLD*|*PRESIDENT*|(PRESIDENT)",
+   "visual": {
+    "type": "watch",
+    "day": "SONNTAG",
+    "date": "13"
+   },
+   "accent": [
+    255,
+    200,
+    60
+   ],
+   "bg": "gelb",
+   "cast": [
+    {
+     "who": "A",
+     "x": 270,
+     "face": "smug",
+     "pose": "raise"
+    },
+    {
+     "who": "B",
+     "x": 810,
+     "face": "shocked"
+    }
+   ]
+  },
+  {
+   "start": 25.16,
+   "end": 26.9,
+   "text": "RR BOUNCE|IM *CULLINAN*",
+   "visual": {
+    "type": "suv",
+    "badge": "RR"
+   },
+   "accent": [
+    190,
+    130,
+    255
+   ],
+   "bg": "lila",
+   "cast": [
+    {
+     "who": "A",
+     "x": 270,
+     "face": "happy"
+    },
+    {
+     "who": "B",
+     "x": 810,
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "start": 26.9,
+   "end": 28.63,
+   "text": "DESIGNER-|BOUTIQUE|AUS *ITALIEN*",
+   "visual": {
+    "type": "boutique",
+    "name": "MILANO"
+   },
+   "accent": [
+    60,
+    220,
+    110
+   ],
+   "bg": "pink",
+   "cast": [
+    {
+     "who": "B",
+     "x": 540,
+     "face": "happy",
+     "pose": "raise",
+     "item": "tag"
+    }
+   ]
+  },
+  {
+   "start": 28.63,
+   "end": 30.63,
+   "text": "ALLE GUCKEN|ALS WÄRE ICH|EIN *ALIEN*",
+   "visual": {
+    "type": "alien"
+   },
+   "accent": [
+    120,
+    240,
+    120
+   ],
+   "bg": "gruen",
+   "cast": [
+    {
+     "who": "A",
+     "x": 540,
+     "face": "smug",
+     "pose": "cross"
+    }
+   ]
+  },
+  {
+   "start": 30.63,
+   "end": 34.46,
+   "text": "DAS WAR|NICHT IMMER SO|VON DRAUSSEN|*SCHLAFEN*|UND VIEL *ÄRGER*",
+   "visual": {
+    "type": "bench"
+   },
+   "accent": [
+    255,
+    70,
+    60
+   ],
+   "bg": "nacht",
+   "cast": [
+    {
+     "who": "A",
+     "x": 270,
+     "face": "annoyed",
+     "bounce": false
+    },
+    {
+     "who": "B",
+     "x": 810,
+     "face": "annoyed",
+     "bounce": false
+    }
+   ]
+  },
+  {
+   "start": 34.46,
+   "end": 38.1,
+   "text": "DIE NÄCHTE|WERDEN IMMER|*EINSAMER*|IM STEIGENBERGER",
+   "visual": {
+    "type": "hotel",
+    "name": "STEIGENBERGER"
+   },
+   "accent": [
+    150,
+    170,
+    255
+   ],
+   "bg": "nacht",
+   "cast": [
+    {
+     "who": "A",
+     "x": 540,
+     "face": "neutral",
+     "pose": "phone",
+     "item": "phone",
+     "bounce": false
+    }
+   ]
+  }
+ ],
+ "cast": {
+  "A": {
+   "hair": "beanie",
+   "beanie": [
+    30,
+    30,
+    34
+   ],
+   "beanie_dot": [
+    220,
+    40,
+    40
+   ],
+   "shades": true,
+   "beard": true,
+   "chain": true,
+   "top": [
+    34,
+    34,
+    40
+   ],
+   "pants": [
+    44,
+    44,
+    54
+   ],
+   "hoodie": true,
+   "phase": 0.0
+  },
+  "B": {
+   "hair": "beanie",
+   "beanie": [
+    150,
+    152,
+    160
+   ],
+   "beard": true,
+   "chain": true,
+   "top": [
+    240,
+    240,
+    242
+   ],
+   "hoodie": false,
+   "pants": [
+    70,
+    92,
+    150
+   ],
+   "phase": 1.1
+  }
+ }
+}
