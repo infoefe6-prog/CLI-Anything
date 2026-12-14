@@ -1,7 +1,9 @@
 {
   "name": "cli-anything",
   "description": "Build powerful, stateful CLI interfaces for any GUI application using the cli-anything harness methodology.",
+  "version": "1.0.0",
   "author": {
     "name": "cli-anything contributors"
-  }
+  },
+  "repository": "https://github.com/infoefe6-prog/CLI-Anything"
 }
