@@ -1,0 +1,236 @@
+{
+ "name": "Timo",
+ "episode": 6,
+ "type": "Angeber",
+ "next": "Zu-spät-Kommer",
+ "wheel": [
+  "Schnorrer",
+  "Zu-spät-Kommer",
+  "Sparfuchs",
+  "Influencer",
+  "Angeber",
+  "Gamer",
+  "Mamakind",
+  "Drängler"
+ ],
+ "hero": {
+  "top": [
+   255,
+   196,
+   60
+  ],
+  "hair": "timo",
+  "hair_color": [
+   120,
+   72,
+   40
+  ],
+  "freckles": true
+ },
+ "voice_speed": 0.88,
+ "scenes": [
+  {
+   "bg": "street",
+   "time": "09:00",
+   "say": [
+    "Timo erzählt, er hat einen Sportwagen.",
+    "Er fährt Fahrrad."
+   ],
+   "card": {
+    "icon": "car",
+    "big": "0",
+    "small": "AUTOS"
+   },
+   "stamp": {
+    "text": "GELOGEN",
+    "at": "Fahrrad"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "point",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      110,
+      200,
+      120
+     ],
+     "hair": "curly",
+     "hair_color": [
+      40,
+      30,
+      30
+     ],
+     "skin": [
+      150,
+      100,
+      70
+     ],
+     "phase": 1.3,
+     "face": "neutral",
+     "x": 310,
+     "then": {
+      "at": "Fahrrad",
+      "face": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "bg": "office",
+   "time": "11:00",
+   "say": [
+    "Er kennt angeblich jeden Promi.",
+    "Persönlich."
+   ],
+   "card": {
+    "icon": "search",
+    "big": "WER?",
+    "small": "PROMI-FREUNDE"
+   },
+   "stamp": {
+    "text": "ANGEBLICH",
+    "at": "Persönlich"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "raise",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      90,
+      150,
+      230
+     ],
+     "hair": "short",
+     "hair_color": [
+      230,
+      190,
+      90
+     ],
+     "glasses": true,
+     "phase": 0.7,
+     "face": "annoyed",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "market",
+   "time": "14:00",
+   "say": [
+    "An der Kasse zahlt er zwei Euro mit Karte.",
+    "Und sagt: Ist ja nur Kleingeld."
+   ],
+   "card": {
+    "icon": "money",
+    "big": "2,49 €",
+    "small": "BEZAHLT"
+   },
+   "stamp": {
+    "text": "NUR KLEINGELD",
+    "at": "Kleingeld"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "hold",
+    "item": "tag",
+    "x": 540,
+    "spec": {
+     "shades": true,
+     "chain": true
+    }
+   }
+  },
+  {
+   "bg": "park",
+   "time": "17:00",
+   "say": [
+    "Er macht angeblich hundert Liegestütze.",
+    "Wir haben zwei gezählt."
+   ],
+   "card": {
+    "icon": "chart",
+    "big": "2",
+    "small": "LIEGESTÜTZE"
+   },
+   "stamp": {
+    "text": "ZWEI!",
+    "at": "zwei"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "cross",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      240,
+      130,
+      170
+     ],
+     "hair": "long",
+     "hair_color": [
+      90,
+      50,
+      30
+     ],
+     "phase": 2.1,
+     "face": "happy",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "room_night",
+   "time": "22:00",
+   "say": [
+    "Online hat er tausend Freunde.",
+    "Im echten Leben nur dich."
+   ],
+   "card": {
+    "icon": "heart",
+    "big": "1.000",
+    "small": "FREUNDE"
+   },
+   "stamp": {
+    "text": "NUR DU",
+    "at": "echten"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "phone",
+    "item": "phone",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      110,
+      200,
+      120
+     ],
+     "hair": "curly",
+     "hair_color": [
+      40,
+      30,
+      30
+     ],
+     "skin": [
+      150,
+      100,
+      70
+     ],
+     "phase": 1.3,
+     "face": "happy",
+     "x": 310
+    }
+   ]
+  }
+ ]
+}

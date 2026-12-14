@@ -1,0 +1,187 @@
+{
+ "name": "Timo",
+ "episode": 7,
+ "type": "Zu-spät-Kommer",
+ "next": "Mamakind",
+ "wheel": [
+  "Schnorrer",
+  "Zu-spät-Kommer",
+  "Sparfuchs",
+  "Influencer",
+  "Angeber",
+  "Gamer",
+  "Mamakind",
+  "Drängler"
+ ],
+ "hero": {
+  "top": [
+   255,
+   196,
+   60
+  ],
+  "hair": "timo",
+  "hair_color": [
+   120,
+   72,
+   40
+  ],
+  "freckles": true
+ },
+ "voice_speed": 0.88,
+ "scenes": [
+  {
+   "bg": "room",
+   "time": "08:30",
+   "say": [
+    "Um acht soll er da sein.",
+    "Um halb neun steht er auf."
+   ],
+   "card": {
+    "icon": "clock",
+    "big": "08:30",
+    "small": "AUFGESTANDEN"
+   },
+   "stamp": {
+    "text": "ZU SPÄT",
+    "at": "halb"
+   },
+   "hero": {
+    "face": "closed",
+    "pose": "down",
+    "x": 540,
+    "then": {
+     "at": "steht",
+     "face": "shocked"
+    }
+   }
+  },
+  {
+   "bg": "street",
+   "time": "09:15",
+   "say": [
+    "Er schreibt: Bin gleich da.",
+    "Er ist noch zuhause."
+   ],
+   "card": {
+    "icon": "chat",
+    "big": "GLEICH DA",
+    "small": "NACHRICHT VON TIMO"
+   },
+   "stamp": {
+    "text": "GELOGEN",
+    "at": "zuhause"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "phone",
+    "item": "phone",
+    "x": 540
+   }
+  },
+  {
+   "bg": "office",
+   "time": "10:00",
+   "say": [
+    "Er kommt ins Meeting, als es vorbei ist.",
+    "Und fragt: Was hab ich verpasst?"
+   ],
+   "card": {
+    "icon": "clock",
+    "big": "+60",
+    "small": "MINUTEN"
+   },
+   "stamp": {
+    "text": "VORBEI",
+    "at": "fragt"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "shrug",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      110,
+      110,
+      125
+     ],
+     "hair": "bald",
+     "glasses": true,
+     "tie": true,
+     "hoodie": false,
+     "phase": 0.4,
+     "pants": [
+      60,
+      60,
+      70
+     ],
+     "face": "angry",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "restaurant",
+   "time": "20:00",
+   "say": [
+    "Zum Geburtstag kommt er nach dem Kuchen.",
+    "Für die Reste."
+   ],
+   "card": {
+    "icon": "box",
+    "big": "0",
+    "small": "KUCHEN ÜBRIG"
+   },
+   "stamp": {
+    "text": "ZU SPÄT",
+    "at": "Reste"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "wave",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      240,
+      130,
+      170
+     ],
+     "hair": "long",
+     "hair_color": [
+      90,
+      50,
+      30
+     ],
+     "phase": 2.1,
+     "face": "annoyed",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "room_night",
+   "time": "00:10",
+   "say": [
+    "Sogar Silvester verpasst er.",
+    "Er feiert um zehn nach zwölf."
+   ],
+   "card": {
+    "icon": "clock",
+    "big": "00:10",
+    "small": "FROHES NEUES?"
+   },
+   "stamp": {
+    "text": "VERPASST",
+    "at": "zehn"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "raise",
+    "x": 540
+   }
+  }
+ ]
+}

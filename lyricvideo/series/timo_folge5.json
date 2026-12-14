@@ -1,0 +1,174 @@
+{
+ "name": "Timo",
+ "episode": 5,
+ "type": "Gamer",
+ "next": "Angeber",
+ "wheel": [
+  "Schnorrer",
+  "Zu-spät-Kommer",
+  "Sparfuchs",
+  "Influencer",
+  "Angeber",
+  "Gamer",
+  "Mamakind",
+  "Drängler"
+ ],
+ "hero": {
+  "top": [
+   255,
+   196,
+   60
+  ],
+  "hair": "timo",
+  "hair_color": [
+   120,
+   72,
+   40
+  ],
+  "freckles": true
+ },
+ "voice_speed": 0.88,
+ "scenes": [
+  {
+   "bg": "room_night",
+   "time": "03:00",
+   "say": [
+    "Um drei Uhr nachts schreit er ins Headset.",
+    "Die Nachbarn schreien zurück."
+   ],
+   "card": {
+    "icon": "clock",
+    "big": "03:00",
+    "small": "NOCH WACH"
+   },
+   "stamp": {
+    "text": "RUHE!",
+    "at": "Nachbarn"
+   },
+   "hero": {
+    "face": "angry",
+    "pose": "shrug",
+    "x": 540,
+    "spec": {
+     "headset": true
+    }
+   }
+  },
+  {
+   "bg": "kitchen",
+   "time": "08:00",
+   "say": [
+    "Zum Frühstück gibt es Energy und Chips.",
+    "Gesund ist anders."
+   ],
+   "card": {
+    "icon": "battery",
+    "big": "100%",
+    "small": "ENERGY"
+   },
+   "stamp": {
+    "text": "FRÜHSTÜCK?",
+    "at": "Gesund"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "hold",
+    "item": "cup",
+    "x": 540,
+    "spec": {
+     "headset": true
+    }
+   }
+  },
+  {
+   "bg": "office",
+   "time": "10:00",
+   "say": [
+    "Bei der Arbeit schläft er ein.",
+    "Auf der Tastatur."
+   ],
+   "card": {
+    "icon": "clock",
+    "big": "2 STD",
+    "small": "GESCHLAFEN"
+   },
+   "stamp": {
+    "text": "ZZZ",
+    "at": "Tastatur"
+   },
+   "hero": {
+    "face": "closed",
+    "pose": "down",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      110,
+      110,
+      125
+     ],
+     "hair": "bald",
+     "glasses": true,
+     "tie": true,
+     "hoodie": false,
+     "phase": 0.4,
+     "pants": [
+      60,
+      60,
+      70
+     ],
+     "face": "angry",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "time": "17:00",
+   "say": [
+    "Draußen ist es hell.",
+    "Er hatte es fast vergessen."
+   ],
+   "card": {
+    "icon": "bulb",
+    "big": "SONNE?",
+    "small": "LANGE HER"
+   },
+   "stamp": {
+    "text": "SO HELL!",
+    "at": "vergessen"
+   },
+   "hero": {
+    "face": "shocked",
+    "pose": "facepalm",
+    "x": 540
+   }
+  },
+  {
+   "bg": "room_night",
+   "time": "22:00",
+   "say": [
+    "Er verliert ein Spiel.",
+    "Schuld ist natürlich das Internet."
+   ],
+   "card": {
+    "icon": "chart",
+    "big": "LAG",
+    "small": "999 MS"
+   },
+   "stamp": {
+    "text": "LAG!",
+    "at": "Schuld"
+   },
+   "hero": {
+    "face": "angry",
+    "pose": "shrug",
+    "x": 540,
+    "spec": {
+     "headset": true
+    }
+   }
+  }
+ ]
+}

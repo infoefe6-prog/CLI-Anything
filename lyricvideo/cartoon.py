@@ -332,6 +332,12 @@ def draw_person(spec, face, pose, item, t, s=1.0, look=0.0):
     elif style == "cap":
         r.d.chord(r.B(hx - 184, hy - 190, hx + 184, hy + 160), 180, 360, fill=hair + (255,))
         r.rr(hx - 60, hy - 140, hx + 210, hy - 100, 20, hair + (255,))
+    if spec.get("headset"):
+        r.arc(hx, hy - 10, 196, 190, 350, (40, 40, 46, 255), 22)
+        for sx in (-1, 1):
+            r.rr(hx + sx * 196 - 34, hy - 40, hx + sx * 196 + 34, hy + 60, 22, (40, 40, 46, 255))
+            r.rr(hx + sx * 196 - 22, hy - 28, hx + sx * 196 + 22, hy + 48, 16, (90, 220, 120, 255))
+        r.line([(hx - 196, hy + 40), (hx - 150, hy + 120), (hx - 60, hy + 120)], (40, 40, 46, 255), 10)
     # face
     ex, ey = 64, hy + 10
     blink = (t + phase) % 3.3 < 0.12
@@ -687,6 +693,27 @@ def draw_icon(d, kind, cx, cy, s):
     elif kind == "bulb":
         d.ellipse(B(-40, -60, 40, 20), fill=(255, 225, 80), outline=(40, 40, 46), width=int(5 * s))
         d.rectangle(B(-20, 18, 20, 46), fill=(150, 150, 160))
+    elif kind == "camera":
+        d.rounded_rectangle(B(-64, -36, 64, 46), radius=int(14 * s), fill=(40, 40, 46))
+        d.rounded_rectangle(B(-30, -52, 10, -30), radius=int(6 * s), fill=(40, 40, 46))
+        d.ellipse(B(-30, -24, 30, 36), fill=(255, 255, 255))
+        d.ellipse(B(-18, -12, 18, 24), fill=(90, 150, 255))
+        d.ellipse(B(40, -26, 52, -14), fill=(255, 90, 90))
+    elif kind == "heart":
+        d.ellipse(B(-56, -46, 4, 10), fill=(240, 60, 90))
+        d.ellipse(B(-4, -46, 56, 10), fill=(240, 60, 90))
+        d.polygon([(cx - 54 * s, cy - 10 * s), (cx + 54 * s, cy - 10 * s), (cx, cy + 54 * s)], fill=(240, 60, 90))
+    elif kind == "car":
+        d.rounded_rectangle(B(-64, -6, 64, 30), radius=int(12 * s), fill=(226, 40, 52))
+        d.polygon([(cx - 36 * s, cy - 6 * s), (cx - 20 * s, cy - 36 * s), (cx + 24 * s, cy - 36 * s), (cx + 42 * s, cy - 6 * s)], fill=(226, 40, 52))
+        d.polygon([(cx - 26 * s, cy - 8 * s), (cx - 14 * s, cy - 28 * s), (cx + 18 * s, cy - 28 * s), (cx + 30 * s, cy - 8 * s)], fill=(180, 220, 250))
+        for wx in (-36, 36):
+            d.ellipse(B(wx - 16, 16, wx + 16, 48), fill=(30, 30, 36))
+    elif kind == "chat":
+        d.rounded_rectangle(B(-64, -44, 64, 30), radius=int(20 * s), fill=(60, 200, 100))
+        d.polygon([(cx - 30 * s, cy + 26 * s), (cx - 44 * s, cy + 54 * s), (cx - 6 * s, cy + 28 * s)], fill=(60, 200, 100))
+        for k in range(3):
+            d.ellipse(B(-34 + k * 28, -14, -18 + k * 28, 2), fill=(255, 255, 255))
     elif kind == "money":
         d.rounded_rectangle(B(-64, -36, 64, 36), radius=int(8 * s), fill=(110, 190, 120), outline=(60, 130, 70), width=int(5 * s))
         d.ellipse(B(-18, -18, 18, 18), outline=(60, 130, 70), width=int(5 * s))
@@ -1000,6 +1027,7 @@ class Episode:
                 face = h["then"].get("face", face)
                 pose = h["then"].get("pose", pose)
             spec = dict(self.hero)
+            spec.update(h.get("spec", {}))
             actors.append((spec, face, pose, h.get("item"), h.get("x", 540), False))
         for spec, face, pose, item, x, mirror in actors:
             then = spec.get("then") if isinstance(spec, dict) else None

@@ -1,0 +1,172 @@
+{
+ "name": "Timo",
+ "episode": 4,
+ "type": "Influencer",
+ "next": "Gamer",
+ "wheel": [
+  "Schnorrer",
+  "Zu-spät-Kommer",
+  "Sparfuchs",
+  "Influencer",
+  "Angeber",
+  "Gamer",
+  "Mamakind",
+  "Drängler"
+ ],
+ "hero": {
+  "top": [
+   255,
+   196,
+   60
+  ],
+  "hair": "timo",
+  "hair_color": [
+   120,
+   72,
+   40
+  ],
+  "freckles": true
+ },
+ "voice_speed": 0.88,
+ "scenes": [
+  {
+   "bg": "room",
+   "time": "07:00",
+   "say": [
+    "Bevor er frühstückt, fotografiert er sein Frühstück.",
+    "Zwanzig Mal."
+   ],
+   "card": {
+    "icon": "camera",
+    "big": "20×",
+    "small": "FOTOS"
+   },
+   "stamp": {
+    "text": "FILTER DRAUF",
+    "at": "Zwanzig"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "phone",
+    "item": "phone",
+    "x": 540
+   }
+  },
+  {
+   "bg": "restaurant",
+   "time": "12:00",
+   "say": [
+    "Im Restaurant wird dein Essen kalt.",
+    "Erst kommt seine Story."
+   ],
+   "card": {
+    "icon": "thermo",
+    "big": "KALT",
+    "small": "DEIN ESSEN"
+   },
+   "stamp": {
+    "text": "STORY ZUERST",
+    "at": "Erst"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "raise",
+    "item": "phone",
+    "x": 770
+   },
+   "others": [
+    {
+     "top": [
+      240,
+      130,
+      170
+     ],
+     "hair": "long",
+     "hair_color": [
+      90,
+      50,
+      30
+     ],
+     "phase": 2.1,
+     "face": "annoyed",
+     "x": 310
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "time": "15:00",
+   "say": [
+    "Er filmt sich beim Laufen.",
+    "Achtzehnter Versuch."
+   ],
+   "card": {
+    "icon": "camera",
+    "big": "18",
+    "small": "VERSUCHE"
+   },
+   "stamp": {
+    "text": "NOCHMAL!",
+    "at": "Achtzehnter"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "raise",
+    "item": "phone",
+    "x": 540
+   }
+  },
+  {
+   "bg": "park",
+   "time": "18:00",
+   "say": [
+    "Er hat dreihundert Follower.",
+    "Benimmt sich aber wie ein Star."
+   ],
+   "card": {
+    "icon": "heart",
+    "big": "300",
+    "small": "FOLLOWER"
+   },
+   "stamp": {
+    "text": "STAR?",
+    "at": "Benimmt"
+   },
+   "hero": {
+    "face": "smug",
+    "pose": "cross",
+    "x": 540,
+    "spec": {
+     "shades": true
+    }
+   }
+  },
+  {
+   "bg": "room_night",
+   "time": "23:00",
+   "say": [
+    "Nachts checkt er alle fünf Minuten seine Likes.",
+    "Es sind immer noch zwölf."
+   ],
+   "card": {
+    "icon": "heart",
+    "big": "12",
+    "small": "LIKES"
+   },
+   "stamp": {
+    "text": "NUR 12",
+    "at": "zwölf"
+   },
+   "hero": {
+    "face": "happy",
+    "pose": "phone",
+    "item": "phone",
+    "x": 540,
+    "then": {
+     "at": "immer",
+     "face": "annoyed"
+    }
+   }
+  }
+ ]
+}
