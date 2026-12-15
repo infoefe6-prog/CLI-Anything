@@ -27,14 +27,13 @@
   ],
   "freckles": true
  },
- "voice_speed": 0.88,
  "scenes": [
   {
    "bg": "room",
    "time": "08:00",
    "say": [
     "Morgens leiht er sich dein Ladekabel.",
-    "Wiedersehen wirst du es nie."
+    "[baff] Wiedersehen wirst du es nie."
    ],
    "card": {
     "icon": "battery",
@@ -50,14 +49,20 @@
     "pose": "hold",
     "item": "cable",
     "x": 540
-   }
+   },
+   "emoji": [
+    {
+     "e": "💀",
+     "at": "Wiedersehen"
+    }
+   ]
   },
   {
    "bg": "kitchen",
    "time": "12:00",
    "say": [
     "In der Pause isst er deine Pommes.",
-    "Nur eine, sagt er."
+    "[lustig] Nur eine, sagt er."
    ],
    "card": {
     "icon": "fries",
@@ -96,6 +101,12 @@
      "face": "shocked",
      "x": 310
     }
+   ],
+   "emoji": [
+    {
+     "e": "🤡",
+     "at": "sagt"
+    }
    ]
   },
   {
@@ -103,7 +114,7 @@
    "time": "15:00",
    "say": [
     "Beim Bäcker hat er plötzlich kein Geld dabei.",
-    "Kannst du kurz auslegen?"
+    "[fluester] Kannst du kurz auslegen?"
    ],
    "card": {
     "icon": "wallet",
@@ -137,6 +148,12 @@
      "face": "annoyed",
      "x": 310
     }
+   ],
+   "emoji": [
+    {
+     "e": "🥺",
+     "at": "auslegen"
+    }
    ]
   },
   {
@@ -144,7 +161,7 @@
    "time": "20:00",
    "say": [
     "Kommt die Rechnung, ist er auf Toilette.",
-    "Seit zwanzig Minuten."
+    "[wuetend] Seit zwanzig Minuten."
    ],
    "card": {
     "icon": "wc",
@@ -189,7 +206,7 @@
    "time": "23:00",
    "say": [
     "Und nachts schaut er Serien.",
-    "Auf deinem Account."
+    "[baff] Auf deinem Account."
    ],
    "card": {
     "icon": "tv",
@@ -205,7 +222,18 @@
     "pose": "phone",
     "item": "phone",
     "x": 540
-   }
+   },
+   "emoji": [
+    {
+     "e": "💀",
+     "at": "Account"
+    }
+   ]
   }
- ]
+ ],
+ "voice": {
+  "speed": 0.8,
+  "pitch": 2,
+  "emotion": "lustig"
+ }
 }

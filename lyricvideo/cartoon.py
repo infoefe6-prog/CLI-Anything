@@ -19,7 +19,7 @@ import sys
 import wave
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lyricvid import font, mix, clamp, ease_out, ease_io, ease_back, with_alpha  # noqa: E402
@@ -43,31 +43,66 @@ def syll(w):
 
 
 # =================================================================== audio
+EMO = {"lustig": 0, "wuetend": 1, "eklig": 2, "betrunken": 3, "neutral": 4, "muede": 5, "baff": 6, "fluester": 7}
+TAG = re.compile(r"^\s*\[(\w+)\]\s*")
+
+
+def clean(text):
+    """Satz ohne Emotions-Tag ([baff], [wuetend], …) für Untertitel."""
+    return TAG.sub("", text)
+
+
 class Voice:
-    def __init__(self, speed=0.9):
+    """Sprecher. Standard: Thorsten-Emotional, schneller, +2 Halbtöne, Kompressor.
+    Pro Satz Emotion per Tag wählbar: "[baff] Was?!", "[wuetend] …", "[fluester] …"."""
+
+    def __init__(self, cfg=None):
+        cfg = cfg or {}
+        emo_model = os.path.join(HERE, "voices", "de_DE-thorsten_emotional-medium.onnx")
+        default = emo_model if os.path.exists(emo_model) else VOICE_MODEL
+        if os.environ.get("CARTOON_VOICE"):
+            self.model = os.environ["CARTOON_VOICE"]
+        elif cfg.get("model"):
+            self.model = os.path.join(HERE, cfg["model"])
+        else:
+            self.model = default
+        self.speed = cfg.get("speed", 0.8)
+        self.pitch = cfg.get("pitch", 2.0)
+        self.emotion = cfg.get("emotion", "lustig")
+        self.punch = cfg.get("punch", True)
         self.v = None
-        self.speed = speed
 
     def say(self, text):
+        m = TAG.match(text)
+        emo = m.group(1).lower() if m else self.emotion
+        text = clean(text)
         os.makedirs(CACHE, exist_ok=True)
-        key = hashlib.md5(f"{text}|{self.speed}|{VOICE_MODEL}".encode()).hexdigest()
+        key = hashlib.md5(f"{text}|{self.speed}|{self.model}|{emo}".encode()).hexdigest()
         path = os.path.join(CACHE, key + ".wav")
         if not os.path.exists(path):
             if self.v is None:
                 from piper import PiperVoice
-                self.v = PiperVoice.load(VOICE_MODEL)
+                self.v = PiperVoice.load(self.model)
             from piper.config import SynthesisConfig
+            spk = EMO.get(emo, 0) if self.v.config.num_speakers > 1 else None
             with wave.open(path, "wb") as w:
-                self.v.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=self.speed))
+                self.v.synthesize_wav(text, w, syn_config=SynthesisConfig(
+                    speaker_id=spk, length_scale=self.speed, noise_scale=0.75, noise_w_scale=0.9))
         with wave.open(path) as w:
             sr = w.getframerate()
             a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-        a = np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a).astype(np.float32)
+        step = sr / SR * 2 ** (self.pitch / 12)      # Resample + Tonhöhe (heller, schneller)
+        a = np.interp(np.arange(0, len(a) - 1, step), np.arange(len(a)), a).astype(np.float32)
         env = np.convolve(np.abs(a), np.ones(441) / 441, "same")
         idx = np.nonzero(env > 0.02)[0]
         if len(idx):
             a = a[max(0, idx[0] - 600): idx[-1] + 1500]
-        return a * 0.9
+        if self.punch:                                 # Präsenz + Kompressor = "Radio-Stimme"
+            hp = a - np.convolve(a, np.ones(40) / 40, "same")
+            a = a * 0.7 + hp * 0.9
+            env = np.convolve(np.abs(a), np.ones(300) / 300, "same") + 1e-4
+            a = a * np.minimum(1, (0.12 / env) ** 0.5)
+        return (a / (np.max(np.abs(a)) + 1e-6) * 0.92).astype(np.float32)
 
 
 def pluck(freq, dur, amp=0.3):
@@ -99,6 +134,7 @@ def music(dur, bpm=104):
     kick = np.sin(2 * np.pi * (50 * tt + 40 / 20 * (1 - np.exp(-20 * tt)))) * np.exp(-14 * tt) * 0.35
     rng = np.random.default_rng(2)
     clap = rng.normal(0, 1, int(0.12 * SR)) * np.exp(-30 * np.arange(int(0.12 * SR)) / SR) * 0.08
+    hat = np.diff(rng.normal(0, 1, int(0.04 * SR) + 1)) * np.exp(-90 * np.arange(int(0.04 * SR)) / SR) * 0.05
     while t < dur:
         ch = chords[bar % 4]
         for s in range(8):
@@ -115,6 +151,7 @@ def music(dur, bpm=104):
             add(kick, t + b * beat)
             if b in (1, 3):
                 add(clap, t + b * beat)
+            add(hat, t + b * beat + beat / 2)
         t += 4 * beat
         bar += 1
     return out[: int(dur * SR)]
@@ -141,7 +178,45 @@ def sfx(kind):
     if kind == "ding":
         t = np.arange(int(0.8 * SR)) / SR
         return ((np.sin(2 * np.pi * 1318 * t) + 0.5 * np.sin(2 * np.pi * 1976 * t)) * np.exp(-t * 5) * 0.18).astype(np.float32)
+    if kind == "boom":                      # Bass-Drop für Punchlines
+        t = np.arange(int(0.9 * SR)) / SR
+        f = 38 + 70 * np.exp(-t * 9)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 4.5)
+        x[: int(0.01 * SR)] += rng.normal(0, 1, int(0.01 * SR)) * 0.6
+        return (np.tanh(x * 2.2) * 0.55).astype(np.float32)
+    if kind == "bonk":                      # Gesichts-Wechsel
+        t = np.arange(int(0.18 * SR)) / SR
+        f = 520 * np.exp(-t * 9) + 140
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+        return (x * np.exp(-t * 22) * 0.3).astype(np.float32)
+    if kind == "bubble":                    # Emoji-Pop
+        t = np.arange(int(0.12 * SR)) / SR
+        f = 380 + 9000 * t
+        return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.12) * 0.22).astype(np.float32)
+    if kind == "riser":                     # Spannung vor dem Rad-Stopp
+        n = int(0.9 * SR)
+        x = np.diff(rng.normal(0, 1, n + 1))
+        t = np.arange(n) / SR
+        tone = np.sin(2 * np.pi * np.cumsum(300 + 900 * (t / 0.9) ** 2) / SR)
+        return ((x * 0.25 + tone * 0.35) * (t / 0.9) ** 2.5 * 0.35).astype(np.float32)
     return np.zeros(10, np.float32)
+
+
+AUTO_EMOJI = {"shocked": "😱", "angry": "😤", "annoyed": "🙄", "happy": "😎", "smug": "😏", "closed": "😌",
+              "neutral": "😐", "facepalm": "🤦"}
+_emoji_cache = {}
+
+
+def emoji_img(e, size=150):
+    if (e, size) not in _emoji_cache:
+        f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+        im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((80, 80), e, font=f, embedded_color=True, anchor="mm")
+        bb = im.getbbox() or (0, 0, 160, 160)
+        im = im.crop(bb)
+        k = size / max(im.size)
+        _emoji_cache[(e, size)] = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+    return _emoji_cache[(e, size)]
 
 
 # =================================================================== drawing
@@ -769,7 +844,7 @@ class Caption:
     def __init__(self):
         self.cache = {}
 
-    def draw(self, fr, words, cur):
+    def draw(self, fr, words, cur, scale=1.0):
         key = (tuple(words), cur)
         if key not in self.cache:
             f = font(F_CAP, 76)
@@ -795,7 +870,9 @@ class Caption:
                     x += f.getlength(w) + sp
             self.cache[key] = im
         im = self.cache[key]
-        paste(fr, im, 0, 1300 - im.height / 2)
+        if abs(scale - 1) > 0.01:
+            im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.BILINEAR)
+        paste(fr, im, W / 2 - im.width / 2, 1300 - im.height / 2)
 
 
 # ------------------------------------------------------------------ wheel
@@ -858,7 +935,12 @@ class Wheel:
 class Episode:
     def __init__(self, cfg):
         self.cfg = cfg
-        self.voice = Voice(cfg.get("voice_speed", 0.88))
+        self.voice = Voice(cfg.get("voice"))
+        self.punches = []    # (time, stärke): Zoom-Punch + Wackeln
+        self.flashes = []    # weiße Blitze
+        rng = random.Random(7)
+        self.confetti = [((1 if k % 2 else -1) * rng.uniform(250, 950), -rng.uniform(1500, 2500), random.Random(k).choice(WHEEL_COLS),
+                          rng.uniform(-12, 12), rng.uniform(14, 26)) for k in range(120)]   # Konfetti-Kanonen links/rechts
         self.name = cfg.get("name", "Timo")
         self.hero = cfg.get("hero", {"top": (255, 196, 60), "hair": "timo", "freckles": True})
         self.events = []     # (time, kind)
@@ -878,7 +960,9 @@ class Episode:
         self.segments.append(dict(kind="wheel", start=0, end=intro_len, T=T, target=labels.index(cfg["type"]),
                                   title=f"{self.name} ist heute ein …", word=cfg["type"] + ".", caps=words))
         self._wheel_ticks(0, T, labels.index(cfg["type"]))
-        self.events.append((T, "ding"))
+        self.events += [(T, "ding"), (T, "boom"), (T - 0.9, "riser")]
+        self.punches.append((T, 0.12))
+        self.flashes.append(T)
         t = intro_len
         for i, sc in enumerate(cfg["scenes"]):
             st = t
@@ -889,10 +973,10 @@ class Episode:
                 au = self.voice.say(sent)
                 dur = len(au) / SR
                 self.voice_track.append((tt, au))
-                ws = sent.split()
+                ws = clean(sent).split()
                 wts = [syll(w) for w in ws]
                 cum = np.cumsum([0] + wts) / sum(wts)
-                for j, w in enumerate(ws):
+                for j, w in enumerate(ws):  # noqa
                     wt.setdefault(re.sub(r"\W", "", w.lower()), tt + 0.05 + cum[j] * dur * 0.95)
                 k = 0
                 while k < len(ws):
@@ -908,9 +992,31 @@ class Episode:
             if sc.get("stamp"):
                 key = re.sub(r"\W", "", sc["stamp"].get("at", "").lower())
                 stamp_t = wt.get(key, st + 1.2)
-                self.events.append((stamp_t, "stamp"))
+                self.events += [(stamp_t, "stamp"), (stamp_t, "boom")]
+                self.punches.append((stamp_t, 0.14))
+                self.flashes.append(stamp_t)
             self.events.append((st + 0.35, "pop"))
-            self.segments.append(dict(kind="scene", start=st, end=end, sc=sc, caps=caps, stamp_t=stamp_t, idx=i, wt=wt))
+            # Emoji-Reaktionen: automatisch beim Gesichtswechsel + frei per "emoji": [{"e": "💀", "at": "wort"}]
+            emojis = []
+            h = sc.get("hero", {})
+            people = [(h, h.get("x", 540))] if h.get("show", True) else []
+            people += [(o, o.get("x", 370)) for o in sc.get("others", [])]
+            for pp, x in people:
+                th = pp.get("then")
+                if th and re.sub(r"\W", "", th["at"].lower()) in wt:
+                    tt_ = wt[re.sub(r"\W", "", th["at"].lower())]
+                    e = AUTO_EMOJI.get(th.get("pose")) or AUTO_EMOJI.get(th.get("face"))
+                    if e:
+                        emojis.append((tt_, e, x))
+                    self.events.append((tt_, "bonk"))
+                    self.punches.append((tt_, 0.06))
+            for em in sc.get("emoji", []):
+                tt_ = wt.get(re.sub(r"\W", "", em.get("at", "").lower()), st + 0.8)
+                emojis.append((tt_, em["e"], em.get("x", h.get("x", 540))))
+            for tt_, _, _ in emojis:
+                self.events.append((tt_, "bubble"))
+            self.segments.append(dict(kind="scene", start=st, end=end, sc=sc, caps=caps, stamp_t=stamp_t, idx=i, wt=wt,
+                                      emojis=emojis))
             t = end
         # outro
         T2 = 2.2
@@ -920,7 +1026,9 @@ class Episode:
         self.voice_track += [(st + 0.1, a), (st + T2 + 0.1, b)]
         self.events.append((st, "whoosh"))
         self._wheel_ticks(st, T2, labels.index(cfg["next"]))
-        self.events.append((st + T2, "ding"))
+        self.events += [(st + T2, "ding"), (st + T2, "boom"), (st + T2 - 0.9, "riser")]
+        self.punches.append((st + T2, 0.12))
+        self.flashes.append(st + T2)
         oend = st + max(T2 + 0.4 + len(b) / SR + 0.6, 3.4)
         self.segments.append(dict(kind="wheel", start=st, end=oend, T=T2, target=labels.index(cfg["next"]),
                                   title=f"Nächstes Mal ist {self.name} ein …", word=cfg["next"] + "?",
@@ -944,9 +1052,42 @@ class Episode:
             if s["start"] <= t < s["end"]:
                 seg = s
                 break
-        if seg["kind"] == "wheel":
-            return self.frame_wheel(seg, t)
-        return self.frame_scene(seg, t)
+        fr = self.frame_wheel(seg, t) if seg["kind"] == "wheel" else self.frame_scene(seg, t)
+        return self.post(fr, t, seg)
+
+    def post(self, fr, t, seg):
+        """Kamera-Effekte: Beat-Pulse, Push-in, Zoom-Punch + Wackeln, Whip-Übergang, Blitz."""
+        z, dx, dy = 1.0, 0.0, 0.0
+        beat = 60 / 104
+        z += 0.014 * math.exp(-(t % beat) * 11)
+        for ti, st in self.punches:
+            u = t - ti
+            if 0 <= u < 0.7:
+                e = math.exp(-u * 8)
+                z += st * e
+                dx += math.sin(u * 85 + ti) * st * 300 * e
+                dy += math.cos(u * 71 + ti) * st * 220 * e
+        blur = 0
+        lt = t - seg["start"]
+        if seg["kind"] == "scene":
+            z += 0.045 * lt / max(1e-3, seg["end"] - seg["start"])
+            if lt < 0.22:
+                p = lt / 0.22
+                z += 0.22 * (1 - p) ** 2
+                dx += (1 - p) ** 3 * 420 * (1 if seg["idx"] % 2 else -1)
+                blur = 16 * (1 - p) ** 2
+        w, h = W / z, H / z
+        x0 = clamp(W / 2 + dx - w / 2, 0, W - w)
+        y0 = clamp(H / 2 + dy - h / 2, 0, H - h)
+        if z > 1.001:
+            fr = fr.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
+        if blur > 1:
+            fr = fr.filter(ImageFilter.BoxBlur(blur))
+        for ti in self.flashes:
+            u = t - ti
+            if 0 <= u < 0.12:
+                fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), 0.45 * (1 - u / 0.12))
+        return fr
 
     def frame_wheel(self, seg, t):
         lt = t - seg["start"]
@@ -975,6 +1116,16 @@ class Episode:
         self.wheel.draw(fr, W / 2, 860, rot, tick=tick)
         hero = draw_person(self.hero, "smug" if not seg.get("outro") else "happy", "down" if not seg.get("outro") else "wave", None, t, s=0.62, look=0)
         paste(fr, hero, W / 2 - hero.width / 2, H - hero.height + 10)
+        if seg["T"] <= lt < seg["T"] + 2.2:
+            u = lt - seg["T"]
+            for vx, vy, col, rs, sz in self.confetti:
+                x = (0 if vx > 0 else W) + vx * u
+                y = 1650 + vy * u + 1900 * u * u
+                if -50 < y < H + 50:
+                    a = rs * u + vx
+                    pts = [(x + math.cos(a + k * math.pi / 2 + (0.5 if k % 2 else 0)) * sz,
+                            y + math.sin(a + k * math.pi / 2 + (0.5 if k % 2 else 0)) * sz * 0.6) for k in range(4)]
+                    d.polygon(pts, fill=col + (255,))
         if lt >= seg["T"]:
             p = ease_back((lt - seg["T"]) / 0.35)
             f = font(F_CAP, 128)
@@ -1058,8 +1209,18 @@ class Episode:
                 for j, wt_ in enumerate(wtimes):
                     if t >= wt_:
                         cur = j
-                self.caption.draw(fr, words, cur)
+                self.caption.draw(fr, words, cur, 0.7 + 0.3 * ease_back(clamp((t - c0) / 0.16)))
                 break
+        for te, e, x in seg.get("emojis", []):
+            u = t - te
+            if 0 <= u < 1.4:
+                im = emoji_img(e)
+                p = ease_back(clamp(u / 0.25))
+                s = max(0.05, p)
+                im2 = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
+                ex = min(max(x + (190 if x >= 540 else -190), 95), W - 95)   # neben dem Kopf, außen
+                ey = 960 - u * 60 + math.sin(u * 9) * 8
+                paste(fr, with_alpha(im2, clamp((1.4 - u) / 0.3)), ex - im2.width / 2, ey - im2.height / 2)
         return fr.convert("RGB")
 
     # ------------------------------------------------------------- audio
@@ -1088,7 +1249,7 @@ class Episode:
         L = int(self.duration * SR)
         mix_ = mix_[:L]
         fade = np.minimum(1, (L - np.arange(L)) / (0.5 * SR))
-        mix_ = np.tanh(mix_ * 1.1) * 0.9 * fade
+        mix_ = np.tanh(mix_ * 1.1) * 0.85 * fade
         pcm = (np.clip(mix_, -1, 1) * 32767).astype(np.int16)
         with wave.open(path, "wb") as w:
             w.setnchannels(1)
@@ -1113,7 +1274,7 @@ def main():
     wav = out + ".wav"
     ep.audio(wav)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+           "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "alimiter=limit=0.89",
            "-movflags", "+faststart", "-t", f"{ep.duration:.3f}", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     total = int(ep.duration * FPS)
