@@ -1,7 +1,10 @@
 # DU STEUERST NOAH – der komplette Plan
 
-## Die Idee (das macht in Deutschland so noch niemand)
-**Ein Leben, das TikTok steuert.** Noah, 19, Azubi aus Duisburg. Jede Folge ist **ein Tag** in seinem Leben.
+## Die Idee
+> Ehrlich: Das Grundprinzip „Community stimmt ab“ gibt es schon (z. B. die 3D-Serie mit Sophie).
+> Wir kopieren die nicht. Unser Unterschied: Game-HUD mit echten Werten, Handy-Nachrichten,
+> Shoutouts für Top-Kommentare, tägliches „Was wäre wenn“-Video, Ziel Führerschein (kennt jeder in DE).
+**Ein Leben, das TikTok steuert.** Noah, 19, KFZ-Azubi. **Staffel-Ziel: In 30 Tagen ist die Führerscheinprüfung (1.500 €) – ohne Führerschein keine Übernahme.** Countdown und Führerschein-Kasse stehen immer oben im Bild. Jede Folge ist **ein Tag** in seinem Leben.
 Oben läuft ein **Lebens-HUD wie in einem Game**: Geld, Liebe, Respekt, Energie. Das Handy vibriert,
 Nachrichten poppen auf. Am Ende jeder Folge steht eine **Entscheidung: A oder B**.
 **Der Kommentar mit den meisten Likes entscheidet**, und am nächsten Tag sieht die ganze Community die Folgen.
@@ -56,11 +59,11 @@ Was ich NICHT kann: selbst posten oder Kommentare auf TikTok lesen. Deshalb schi
 Eine vollautomatische tägliche Aufgabe ergibt hier keinen Sinn, weil jede Folge von der Abstimmung abhängt.
 
 ## 4. Tag 1 – zum Posten
-**Datei:** `Noah_Tag1.mp4` (29 s)
+**Datei:** `Noah_Tag1.mp4` (38 s)
 
 **Caption:**
 ```
-Noah hat noch 43 €. Zwei Menschen brauchen sie heute. DU entscheidest 😳 A oder B? 👇
+30 Tage bis zur Führerscheinprüfung, 43 € auf dem Konto – und zwei Menschen brauchen sein Geld. DU entscheidest 😳 A oder B? 👇
 #dusteuerstnoah #tag1 #waswürdestdutun #storytime #animation #entscheidung #fyp #fürdich #deutsch
 ```
 **Anpinnen:** `A = Mama die 40 € geben 👩 | B = Mit Lea ins Kino 🍿 – meiste Likes entscheidet Tag 2!`

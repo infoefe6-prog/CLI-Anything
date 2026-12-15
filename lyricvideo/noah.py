@@ -44,7 +44,7 @@ F_UI2 = "Inter-SemiBold.otf"
 F_CAP = "Fredoka-Bold.ttf"
 BPM = 90
 STATS = [("geld", "💶", "GELD"), ("liebe", "❤️", "LIEBE"), ("respekt", "😎", "RESPEKT"), ("energie", "⚡", "ENERGIE")]
-EMO_RE = re.compile("([\U0001F000-\U0001FAFF☀-➿]️?)")
+EMO_RE = re.compile("([\U0001F000-\U0001FAFF⌀-⏿☀-➿]️?)")
 
 
 def key(w):
@@ -309,6 +309,10 @@ class Day:
         self.vtrack, self.events, self.punches, self.flashes, self.segs = [], [], [], [], []
         self.stat0 = dict(cfg["stats"])
         self.changes = {k: [] for k, _, _ in STATS}
+        self.goal = cfg.get("goal")          # {"label", "icon", "start"} – Staffel-Ziel in %
+        if self.goal:
+            self.stat0["ziel"] = self.goal.get("start", 0)
+            self.changes["ziel"] = []
         self.caption = Caption()
         self.duck = []          # (t0, t1): Musik leise (Drop)
         self.hud_t0 = None
@@ -330,6 +334,11 @@ class Day:
                 if self.hud_t0 is None:
                     self.hud_t0 = st
                 self.events.append((st, "whoosh"))
+                seg["labels"] = []
+                for lb in b.get("labels", []):
+                    ta = wt.get(key(lb.get("at", "")), st + 0.6)
+                    seg["labels"].append((ta, lb))
+                    self.events.append((ta, "pop"))
                 for n in b.get("ui", []):
                     ta = wt.get(key(n.get("at", "")), st + 0.4)
                     self.events += [(ta, "ping"), (ta, "buzz")]
@@ -337,7 +346,7 @@ class Day:
                 for s in b.get("stats", []):
                     ta = wt.get(key(s.get("at", "")), st + 0.6)
                     self.changes[s["stat"]].append((ta, s["to"]))
-                for nm, _, _ in STATS:
+                for nm in self.changes:
                     self.changes[nm].sort()
                 for s in b.get("stats", []):
                     ta = wt.get(key(s.get("at", "")), st + 0.6)
@@ -412,11 +421,22 @@ class Day:
         if self.hud_t0 is None or t < self.hud_t0:
             return
         e = ease_back(clamp((t - self.hud_t0) / 0.4))
-        x0, y0, x1, y1 = 36, 128, 1044, 336
-        layer = Image.new("RGBA", (W, 360), (0, 0, 0, 0))
+        gh = 58 if self.goal else 0
+        x0, y0, x1, y1 = 36, 128, 1044, 336 + gh
+        layer = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         d.rounded_rectangle((x0, y0, x1, y1), radius=30, fill=(10, 12, 16, 222), outline=NEON + (255,), width=3)
-        d.text((x0 + 30, y0 + 46), "DU STEUERST NOAH", font=font(F_UI, 30), fill=NEON + (255,), anchor="ls")
+        head = self.cfg.get("countdown", "DU STEUERST NOAH")
+        rich_draw(layer, x0 + 30, y0 + 46, head, font(F_UI, 30), NEON + (255,))
+        if self.goal:
+            gy = y0 + 76
+            gv = self.value("ziel", t)
+            layer.alpha_composite(emoji_img(self.goal.get("icon", "🎯"), 40), (x0 + 26, gy))
+            d.text((x0 + 80, gy + 32), self.goal["label"], font=font(F_UI, 26), fill=(255, 255, 255, 255), anchor="ls")
+            gx0, gx1 = x0 + 430, x1 - 140
+            d.rounded_rectangle((gx0, gy + 10, gx1, gy + 34), radius=12, fill=(48, 52, 60, 255))
+            d.rounded_rectangle((gx0, gy + 10, gx0 + max(24, (gx1 - gx0) * gv / 100), gy + 34), radius=12, fill=GOLD + (255,))
+            d.text((x1 - 30, gy + 34), f"{gv:.0f} %", font=font(F_UI, 34), fill=GOLD + (255,), anchor="rs")
         day = f"TAG {self.cfg.get('day', 1)} · {clock}"
         d.text((x1 - 30, y0 + 46), day, font=font(F_UI, 30), fill=(255, 255, 255, 255), anchor="rs")
         d.line([(x0 + 24, y0 + 66), (x1 - 24, y0 + 66)], fill=(60, 255, 140, 70), width=2)
@@ -424,7 +444,7 @@ class Day:
         floaters = []
         for i, (k, emo, lab) in enumerate(STATS):
             bx = x0 + 20 + i * bw
-            by = y0 + 82
+            by = y0 + 82 + gh
             v = self.value(k, t)
             last = [(ta, to) for ta, to in self.changes[k] if ta <= t < ta + 1.5]
             if last:
@@ -437,7 +457,7 @@ class Day:
                 d.rounded_rectangle((bx + 4, by - 4, bx + bw - 6, by + 112), radius=18, fill=col + (int(80 * glow),))
                 delta = to - before
                 txt = (f"{delta:+.0f} €" if k == "geld" else f"{delta:+.0f}")
-                floaters.append((bx + bw / 2, y1 + 22 + u * 40, txt, col, clamp((1.5 - u) / 0.4)))
+                floaters.append((bx + bw / 2, by + 40 - u * 50, txt, col, clamp((1.5 - u) / 0.4)))
             ei = emoji_img(emo, 46)
             layer.alpha_composite(ei, (int(bx + 14), int(by + 30)))
             d.text((bx + 74, by + 30), lab, font=font(F_UI, 22), fill=(150, 156, 168, 255), anchor="ls")
@@ -518,7 +538,30 @@ class Day:
         b = seg["b"]
         fr = get_bg(b["bg"]).copy()
         self.actors(fr, b, t, seg["wt"])
-        y = 372
+        for lt_, lb in seg.get("labels", []):
+            u = t - lt_
+            if u < 0:
+                continue
+            e = ease_back(clamp(u / 0.3))
+            d = ImageDraw.Draw(fr)
+            x, y_, tx, ty = lb["x"], lb["y"], lb["tx"], lb["ty"]
+            ex, ey = x + (tx - x) * clamp(u / 0.2), y_ + (ty - y_) * clamp(u / 0.2)
+            d.line([(x, y_), (ex, ey)], fill=(0, 0, 0, 255), width=10)
+            d.line([(x, y_), (ex, ey)], fill=(255, 255, 255, 255), width=5)
+            d.ellipse((x - 11, y_ - 11, x + 11, y_ + 11), fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=4)
+            ck = ("lbl", lb["text"])
+            if ck not in _cache:
+                f = font(F_HEAD, 46)
+                w = int(f.getlength(lb["text"])) + 40
+                im = Image.new("RGBA", (w, 72), (0, 0, 0, 0))
+                dd = ImageDraw.Draw(im)
+                dd.rectangle((0, 0, w - 1, 71), fill=tuple(lb.get("color", GOLD)) + (255,), outline=(0, 0, 0, 255), width=5)
+                dd.text((w / 2, 37), lb["text"], font=f, fill=(0, 0, 0, 255), anchor="mm")
+                _cache[ck] = im.rotate(lb.get("rot", -3), resample=Image.BICUBIC, expand=True)
+            im = _cache[ck]
+            im2 = im.resize((max(1, int(im.width * e)), max(1, int(im.height * e))), Image.BILINEAR)
+            paste(fr, im2, tx - im2.width / 2, ty - im2.height / 2)
+        y = 372 + (58 if self.goal else 0)
         for ta, im in seg["ui"]:
             u = t - ta
             if u < 0:
@@ -558,14 +601,15 @@ class Day:
         if tk not in _cache:
             _cache[tk] = marked_text(b.get("q", "WAS SOLL NOAH TUN?"), 120)
         q = glitch(_cache[tk], lt)
-        paste(fr, q, 0, 420 - q.height / 2)
-        for side, ta, col, yy in (("a", seg["ta"], NEON, 640), ("b", seg["tb"], PURP, 900)):
+        dy = 58 if self.goal else 0
+        paste(fr, q, 0, 420 + dy - q.height / 2)
+        for side, ta, col, yy in (("a", seg["ta"], NEON, 640 + dy), ("b", seg["tb"], PURP, 900 + dy)):
             u = t - ta
             if u < 0:
                 continue
             ck = ("btn", side, b[side]["text"])
             if ck not in _cache:
-                _cache[ck] = self.button(side.upper(), b[side].get("e"), b[side]["text"], col)
+                _cache[ck] = self.button(side.upper(), b[side].get("e"), b[side]["text"], col, b[side].get("sub"))
             im = _cache[ck]
             e = ease_back(clamp(u / 0.35))
             beat = 60 / BPM
@@ -587,7 +631,7 @@ class Day:
             bounce = abs(math.sin(u * 5)) * 18
             e = ease_back(clamp(u / 0.3))
             im2 = im.resize((max(1, int(im.width * e)), max(1, int(im.height * e))), Image.BILINEAR)
-            paste(fr, im2, 490 - im2.width / 2, 1130 - im2.height / 2 - bounce)
+            paste(fr, im2, 490 - im2.width / 2, 1130 + dy - im2.height / 2 - bounce)
         if t >= seg["tnext"]:
             u = t - seg["tnext"]
             ck = ("next", b.get("next", ""))
@@ -602,11 +646,11 @@ class Day:
                 _cache[ck] = im
             im = _cache[ck]
             e = ease_back(clamp(u / 0.35))
-            paste(fr, with_alpha(im, clamp(e)), 490 - im.width / 2, 1290 + (1 - e) * 40)
+            paste(fr, with_alpha(im, clamp(e)), 490 - im.width / 2, 1290 + dy + (1 - e) * 40)
         self.hud(fr, t, prev[-1]["b"].get("time", "--:--") if prev else "--:--")
         return fr
 
-    def button(self, letter, emo, text, col):
+    def button(self, letter, emo, text, col, sub=None):
         S = 2
         w, h = 880, 220
         im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
@@ -619,12 +663,17 @@ class Day:
             e = emoji_img(emo, 90 * S)
             im.alpha_composite(e, (x * S, (h * S - e.height) // 2))
             x += 112
-        f = font(F_CAP, 56 * S)
+        f = font(F_CAP, 52 * S)
         lines = wrap(text, f, (w - x - 30) * S)
-        lh = 64
-        y0 = h / 2 - lh * len(lines) / 2 + 48
+        fs = font(F_UI2, 30 * S)
+        subl = wrap(sub, fs, (w - x - 30) * S)[:2] if sub else []
+        lh, sh = 60, 38
+        tot = lh * len(lines) + sh * len(subl) + (8 if subl else 0)
+        y0 = h / 2 - tot / 2 + 46
         for i, ln in enumerate(lines):
             rich_draw(im, x * S, (y0 + i * lh) * S, ln, f, (255, 255, 255, 255))
+        for i, ln in enumerate(subl):
+            rich_draw(im, x * S, (y0 + (len(lines) - 1) * lh + 8 + (i + 1) * sh) * S, ln, fs, col + (255,))
         return im.resize((w, h), Image.LANCZOS)
 
     def post(self, fr, t, seg):

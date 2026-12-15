@@ -54,6 +54,27 @@
     240,
     235
    ]
+  },
+  "krause": {
+   "hair": "bald",
+   "beard": true,
+   "beard_color": [
+    150,
+    150,
+    150
+   ],
+   "glasses": true,
+   "top": [
+    60,
+    82,
+    130
+   ],
+   "hoodie": false,
+   "pants": [
+    60,
+    82,
+    130
+   ]
   }
  },
  "stats": {
@@ -66,21 +87,56 @@
   {
    "kind": "hook",
    "say": [
-    "Noah hat 43 Euro.",
-    "Zwei Menschen brauchen sie heute.",
-    "[baff] Und du entscheidest, wer."
+    "Noah hat 30 Tage.",
+    "Und gerade mal 43 Euro.",
+    "[baff] Ab heute entscheidest du, was er tut."
    ],
    "show": [
-    "NOAH HAT NOCH *43 EURO.*",
-    "2 MENSCHEN BRAUCHEN SIE.",
+    "*30 TAGE* BIS ZUR PRÜFUNG",
+    "NUR NOCH *43 EURO*",
     "*DU* ENTSCHEIDEST."
+   ]
+  },
+  {
+   "bg": "street",
+   "time": "07:10",
+   "say": [
+    "Das ist Noah, 19, Azubi in einer Werkstatt.",
+    "Sein Meister sagt: Ohne Führerschein keine Übernahme.",
+    "[baff] Prüfung in 30 Tagen. Kosten: 1500 Euro."
+   ],
+   "others": [
+    {
+     "who": "krause",
+     "face": "angry",
+     "pose": "point",
+     "x": 320
+    }
+   ],
+   "noah": {
+    "x": 770,
+    "face": "neutral",
+    "then": {
+     "at": "Kosten",
+     "face": "shocked"
+    }
+   },
+   "labels": [
+    {
+     "text": "MEISTER KRAUSE",
+     "at": "Meister",
+     "x": 320,
+     "y": 860,
+     "tx": 300,
+     "ty": 700
+    }
    ]
   },
   {
    "bg": "room",
    "time": "18:04",
    "say": [
-    "Das ist Noah. 19, Azubi, Monatsende.",
+    "Am Abend. Monatsende.",
     "[baff] Und die Miete ist gerade weg."
    ],
    "noah": {
@@ -105,6 +161,21 @@
      "stat": "geld",
      "to": 43,
      "at": "Miete"
+    }
+   ],
+   "labels": [
+    {
+     "text": "MIETE: −450 €",
+     "at": "Miete",
+     "x": 600,
+     "y": 1040,
+     "tx": 800,
+     "ty": 780,
+     "color": [
+      255,
+      120,
+      130
+     ]
     }
    ]
   },
@@ -161,17 +232,26 @@
      "at": "Lea"
     }
    ],
-   "emoji": [
-    {
-     "e": "😍",
-     "at": "verliebt"
-    }
-   ],
    "stats": [
     {
      "stat": "liebe",
      "to": 70,
      "at": "fragt"
+    }
+   ],
+   "labels": [
+    {
+     "text": "SEIT 1 JAHR VERKNALLT",
+     "at": "Jahr",
+     "x": 520,
+     "y": 880,
+     "tx": 330,
+     "ty": 760,
+     "color": [
+      255,
+      150,
+      200
+     ]
     }
    ]
   },
@@ -186,15 +266,23 @@
    "q": "WAS SOLL NOAH TUN?",
    "a": {
     "text": "Mama die 40 € geben",
-    "e": "👩"
+    "e": "👩",
+    "sub": "Familie zuerst – aber kein Date"
    },
    "b": {
     "text": "Mit Lea ins Kino",
-    "e": "🍿"
+    "e": "🍿",
+    "sub": "Endlich das Date – Mama ohne Strom"
    },
    "next": "TAG 2 · MORGEN 18:00",
    "cta_at": "Kommentare",
    "next_at": "morgen"
   }
- ]
+ ],
+ "countdown": "⏳ 30 TAGE BIS ZUR PRÜFUNG",
+ "goal": {
+  "label": "FÜHRERSCHEIN-KASSE",
+  "icon": "🚗",
+  "start": 3
+ }
 }
