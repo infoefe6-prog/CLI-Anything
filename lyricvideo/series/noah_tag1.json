@@ -1,0 +1,200 @@
+{
+ "day": 1,
+ "voice": {
+  "speed": 0.8,
+  "pitch": 2,
+  "emotion": "lustig"
+ },
+ "noah": {
+  "hair": "curly",
+  "hair_color": [
+   35,
+   28,
+   26
+  ],
+  "skin": [
+   226,
+   176,
+   136
+  ],
+  "top": [
+   40,
+   190,
+   120
+  ],
+  "pants": [
+   50,
+   56,
+   70
+  ]
+ },
+ "people": {
+  "mama": {
+   "hair": "bun",
+   "hair_color": [
+    96,
+    62,
+    40
+   ],
+   "top": [
+    226,
+    120,
+    150
+   ]
+  },
+  "lea": {
+   "hair": "long",
+   "hair_color": [
+    196,
+    88,
+    40
+   ],
+   "top": [
+    250,
+    240,
+    235
+   ]
+  }
+ },
+ "stats": {
+  "geld": 493,
+  "liebe": 35,
+  "respekt": 50,
+  "energie": 60
+ },
+ "beats": [
+  {
+   "kind": "hook",
+   "say": [
+    "Noah hat 43 Euro.",
+    "Zwei Menschen brauchen sie heute.",
+    "[baff] Und du entscheidest, wer."
+   ],
+   "show": [
+    "NOAH HAT NOCH *43 EURO.*",
+    "2 MENSCHEN BRAUCHEN SIE.",
+    "*DU* ENTSCHEIDEST."
+   ]
+  },
+  {
+   "bg": "room",
+   "time": "18:04",
+   "say": [
+    "Das ist Noah. 19, Azubi, Monatsende.",
+    "[baff] Und die Miete ist gerade weg."
+   ],
+   "noah": {
+    "face": "neutral",
+    "pose": "phone",
+    "item": "phone",
+    "then": {
+     "at": "weg",
+     "face": "shocked"
+    }
+   },
+   "ui": [
+    {
+     "type": "bank",
+     "title": "43,00 €",
+     "sub": "Miete −450 € abgebucht. Gehalt erst in 6 Tagen.",
+     "at": "Miete"
+    }
+   ],
+   "stats": [
+    {
+     "stat": "geld",
+     "to": 43,
+     "at": "Miete"
+    }
+   ]
+  },
+  {
+   "bg": "room",
+   "time": "18:07",
+   "say": [
+    "Dann schreibt Mama.",
+    "[fluester] Sie braucht 40 Euro. Sonst wird morgen der Strom abgestellt."
+   ],
+   "noah": {
+    "face": "shocked",
+    "pose": "phone",
+    "item": "phone",
+    "then": {
+     "at": "Strom",
+     "face": "neutral",
+     "pose": "facepalm"
+    }
+   },
+   "ui": [
+    {
+     "type": "chat",
+     "from": "Mama ❤️",
+     "who": "mama",
+     "text": "Schatz… kannst du mir 40 € leihen? Sonst stellen die morgen den Strom ab 😔",
+     "at": "Mama"
+    }
+   ]
+  },
+  {
+   "bg": "room",
+   "time": "18:11",
+   "say": [
+    "Vier Minuten später: Lea.",
+    "[lustig] Seit einem Jahr ist er in sie verliebt.",
+    "[baff] Und jetzt fragt sie ihn. Kino, nur die zwei."
+   ],
+   "noah": {
+    "face": "neutral",
+    "pose": "phone",
+    "item": "phone",
+    "then": {
+     "at": "fragt",
+     "face": "happy"
+    }
+   },
+   "ui": [
+    {
+     "type": "chat",
+     "from": "Lea",
+     "who": "lea",
+     "text": "Kino heute 20 Uhr? 🍿 Nur wir zwei 🙈 Holst du die Tickets? (40 €)",
+     "at": "Lea"
+    }
+   ],
+   "emoji": [
+    {
+     "e": "😍",
+     "at": "verliebt"
+    }
+   ],
+   "stats": [
+    {
+     "stat": "liebe",
+     "to": 70,
+     "at": "fragt"
+    }
+   ]
+  },
+  {
+   "kind": "decision",
+   "say": [
+    "Er kann nur einem helfen.",
+    "A oder B?",
+    "[baff] Schreib es in die Kommentare.",
+    "Was die meisten Likes hat, passiert morgen."
+   ],
+   "q": "WAS SOLL NOAH TUN?",
+   "a": {
+    "text": "Mama die 40 € geben",
+    "e": "👩"
+   },
+   "b": {
+    "text": "Mit Lea ins Kino",
+    "e": "🍿"
+   },
+   "next": "TAG 2 · MORGEN 18:00",
+   "cta_at": "Kommentare",
+   "next_at": "morgen"
+  }
+ ]
+}
