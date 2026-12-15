@@ -72,7 +72,26 @@ class Voice:
         self.punch = cfg.get("punch", True)
         self.v = None
 
+    def fish(self, text):
+        """Fertig gesprochene Zeile (z. B. Fish Audio) in voices_fish/<md5(satz)>.mp3 – hat Vorrang vor Piper."""
+        path = os.path.join(HERE, "voices_fish", hashlib.md5(text.encode()).hexdigest() + ".mp3")
+        if not os.path.exists(path):
+            return None
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                             capture_output=True, check=True).stdout
+        a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+        env = np.convolve(np.abs(a), np.ones(441) / 441, "same")
+        idx = np.nonzero(env > 0.015)[0]
+        if len(idx):
+            a = a[max(0, idx[0] - 600): idx[-1] + 2000]
+        env = np.convolve(np.abs(a), np.ones(300) / 300, "same") + 1e-4
+        a = a * np.minimum(1, (0.14 / env) ** 0.35)          # sanfter Kompressor
+        return (a / (np.max(np.abs(a)) + 1e-6) * 0.92).astype(np.float32)
+
     def say(self, text):
+        f = self.fish(text)
+        if f is not None:
+            return f
         m = TAG.match(text)
         emo = m.group(1).lower() if m else self.emotion
         text = clean(text)
